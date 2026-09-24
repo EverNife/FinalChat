@@ -7,6 +7,7 @@ import br.com.finalcraft.evernifecore.playerdata.PlayerController;
 import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
 import br.com.finalcraft.finalchat.common.config.data.FancyPlayerData;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
+import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannelController;
 import br.com.finalcraft.finalchat.common.util.messages.PublicMessage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,13 +31,10 @@ public class FancyChatListener implements ECListener {
 		if (event instanceof ChannelCommandChatEvent) {
 			fancyChannel = ((ChannelCommandChatEvent) event).getChannel();
 		} else {
-			//Chat is a hot path: read the section already in memory rather than awaiting a future. RESIDENT
-			//keeps it there for anyone online, so null here means the player is on their way out.
+			//Chat is a hot path: read the section already in memory rather than awaiting a future. It is
+			//missing only at the login/quit edge, where a fresh section would speak in the global channel.
 			FancyPlayerData playerData = PlayerController.getLoadedSection(player.getUniqueId(), FancyPlayerData.class);
-			if (playerData == null) {
-				return;
-			}
-			fancyChannel = playerData.extractPriorityChannel();
+			fancyChannel = playerData != null ? playerData.extractPriorityChannel() : FancyChannelController.GLOBAL_CHANNEL;
 		}
 		String message = event.getMessage();
 
