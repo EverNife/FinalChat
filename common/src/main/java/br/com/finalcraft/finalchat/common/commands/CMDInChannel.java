@@ -7,11 +7,10 @@ import br.com.finalcraft.evernifecore.commands.finalcmd.annotations.Arg;
 import br.com.finalcraft.evernifecore.commands.finalcmd.annotations.FinalCMD;
 import br.com.finalcraft.evernifecore.commands.finalcmd.custom.ICustomFinalCMD;
 import br.com.finalcraft.evernifecore.commands.finalcmd.custom.contexts.CustomizeContext;
-import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
 import br.com.finalcraft.finalchat.common.config.data.FancyPlayerData;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
 import br.com.finalcraft.finalchat.common.messages.FChatMessages;
-import br.com.finalcraft.finalchat.common.util.messages.PublicMessage;
+import br.com.finalcraft.finalchat.common.platform.ChatPlatformBridge;
 
 /**
  * One instance of this is registered per channel, which is how {@code /global}, {@code /g},
@@ -49,10 +48,8 @@ public class CMDInChannel implements ICustomFinalCMD {
             return;
         }
 
-        //Delivered straight to this channel instead of round-tripping through a synthetic chat event:
-        //the channel is known here, so nothing has to be stashed on the player and read back by a
-        //listener - which is also what made two quick messages able to swap channels.
-        String finalMessage = argumentos.joinStringArgs();
-        FCScheduler.runAsync(() -> PublicMessage.sendPublicMessage(player, fancyChannel, finalMessage));
+        //The channel rides along with the line, so it is never stashed on the player for a listener to
+        //read back - two quick messages cannot swap channels.
+        ChatPlatformBridge.get().sendChannelCommandMessage(player, fancyChannel, argumentos.joinStringArgs());
     }
 }

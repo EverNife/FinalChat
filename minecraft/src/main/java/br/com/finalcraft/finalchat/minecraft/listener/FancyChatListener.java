@@ -26,14 +26,18 @@ public class FancyChatListener implements ECListener {
 		Player player = event.getPlayer();
 		FPlayer fPlayer = MinecraftFPlayer.of(player);
 
-		//Chat is a hot path: read the section already in memory rather than awaiting a future. RESIDENT
-		//keeps it there for anyone online, so null here means the player is on their way out.
-		FancyPlayerData playerData = PlayerController.getLoadedSection(player.getUniqueId(), FancyPlayerData.class);
-		if (playerData == null) {
-			return;
+		FancyChannel fancyChannel;
+		if (event instanceof ChannelCommandChatEvent) {
+			fancyChannel = ((ChannelCommandChatEvent) event).getChannel();
+		} else {
+			//Chat is a hot path: read the section already in memory rather than awaiting a future. RESIDENT
+			//keeps it there for anyone online, so null here means the player is on their way out.
+			FancyPlayerData playerData = PlayerController.getLoadedSection(player.getUniqueId(), FancyPlayerData.class);
+			if (playerData == null) {
+				return;
+			}
+			fancyChannel = playerData.extractPriorityChannel();
 		}
-
-		FancyChannel fancyChannel = playerData.extractPriorityChannel();
 		String message = event.getMessage();
 
 		if (event.isAsynchronous()) {

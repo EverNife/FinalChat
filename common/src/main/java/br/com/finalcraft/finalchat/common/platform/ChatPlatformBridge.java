@@ -1,13 +1,17 @@
 package br.com.finalcraft.finalchat.common.platform;
 
 import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
+import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
+import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
+import br.com.finalcraft.finalchat.common.util.messages.PublicMessage;
 
 /**
- * The two things chat delivery needs that the agnostic API does not offer: whether one player is
- * allowed to know another is online, and the little sound that tells someone they were mentioned.
+ * What chat delivery needs that the agnostic API does not offer: whether one player may know another
+ * is online, the sound that tells someone they were mentioned, what the console can print, and how a
+ * line typed through a channel command enters the chat.
  *
- * <p>The base class answers both in the only way an agnostic module can, so a platform that has
- * neither concept still works; a platform that does have them installs a subclass at enable.</p>
+ * <p>The base class answers each in the only way an agnostic module can, so a platform that has
+ * none of these concepts still works; a platform that does have them installs a subclass at enable.</p>
  */
 public class ChatPlatformBridge {
 
@@ -38,5 +42,14 @@ public class ChatPlatformBridge {
     /** The chat line as this platform's console can render it. */
     public String forConsoleLog(String line) {
         return line;
+    }
+
+    /**
+     * Sends a line typed through a channel command ({@code /global <msg>}) to that channel. A
+     * platform with a chat event routes it through that event, so other chat listeners see it too;
+     * without one it is delivered straight away, off the calling thread.
+     */
+    public void sendChannelCommandMessage(FPlayer player, FancyChannel channel, String message) {
+        FCScheduler.runAsync(() -> PublicMessage.sendPublicMessage(player, channel, message));
     }
 }
