@@ -22,6 +22,15 @@ dependencies {
     compileOnly 'br.com.finalcraft:evernifecore-api-contracts:3.0.1'
 }
 
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:-missing', '-quiet')
+}
+
 publishing {
     repositories {
         maven {
@@ -39,10 +48,9 @@ publishing {
     publications {
         petrus(MavenPublication) {
             groupId = project.group
-            // Written by hand ON PURPOSE: publishing a module defaults the artifactId to the
-            // MODULE name ("common"), and four sibling repositories resolve this by the
-            // historical coordinate br.com.finalcraft:FinalChat.
-            artifactId = 'FinalChat'
+            // Written by hand: publishing a module defaults the artifactId to the bare MODULE name
+            // ("common"), which every multi-module plugin would collide on.
+            artifactId = 'finalchat-common'
             from(components.java)
             pom.withXml {
                 asNode().appendNode('url', 'https://petrus.dev')
