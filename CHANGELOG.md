@@ -20,7 +20,9 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   Bukkit handler list, so a Bukkit `@EventHandler` on it still receives it.
 - **`/<channel> <msg>` is raised as `ChannelCommandChatEvent`, a subclass of `AsyncPlayerChatEvent`**
   that carries the channel: other chat listeners keep seeing channel-command lines, and two quick
-  lines can no longer land in each other's channel.
+  lines can no longer land in each other's channel. The Bukkit plugin raises it through its
+  `ChatPlatformBridge`, the new `common` seam a platform subclasses for visibility, the mention sound,
+  the console line and channel-command delivery.
 - **`FancyChannel` stays a global argument type**, so any plugin's command can declare it.
 - **A locked channel survives `/chat reload`**; only a channel removed from `config.yml` sends its
   players back to Global.
