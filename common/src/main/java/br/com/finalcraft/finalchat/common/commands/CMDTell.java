@@ -17,7 +17,7 @@ import br.com.finalcraft.finalchat.common.util.messages.PrivateMessage;
 public class CMDTell {
 
     @FinalCMD(
-            aliases = {"ftell", "tell", "whispper", "t", "w", "m", "msg", "private"}
+            aliases = {"ftell", "tell", "whisper", "t", "w", "m", "msg", "private"}
     )
     public void tell(FPlayer player, MultiArgumentos argumentos, @Arg("<Player>") FPlayer target, @Arg("<msg>") String message) {
         message = argumentos.joinStringArgs(1);
