@@ -5,8 +5,8 @@ plugins {
 // Toolchain / dual-target (modern syntax -> Java 8 bytecode) is configured in the root build.
 
 repositories {
-    // EssentialsX ships here as an internal fork with no public coordinate; it is the only real
-    // provider of the per-player ignore list, so the jar rides along in libs/.
+    // EssentialsX is an internal fork with no public coordinate; it is the only real provider of
+    // the per-player ignore list. The jar is kept in libs/ on disk and is not tracked by git.
     flatDir {
         dirs rootProject.file('libs')
     }
