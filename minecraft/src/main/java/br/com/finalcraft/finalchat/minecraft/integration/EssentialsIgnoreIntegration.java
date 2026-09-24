@@ -12,12 +12,9 @@ import org.bukkit.entity.Player;
  * and only some builds of Essentials carry {@code ESAPIUtil} at all, which is why presence of the
  * plugin is not enough and the class itself is probed.
  */
-public final class EssentialsIgnoreIntegration {
+public class EssentialsIgnoreIntegration {
 
     private static final String TARGET_PLUGIN = "Essentials";
-
-    private EssentialsIgnoreIntegration() {
-    }
 
     public static boolean isPresent() {
         return EverNifeCore.getPlatform().isPluginLoaded(TARGET_PLUGIN);
