@@ -36,7 +36,8 @@ public class CMDInChannel implements ICustomFinalCMD {
 
 
     @FinalCMD(
-            aliases = ""
+            aliases = "",
+            flags = false //a message is free text: "-lol" is a word, not a flag
     )
     public void inChannel(FPlayer player, FancyPlayerData playerData, @Arg("[msg]") String message, MultiArgumentos argumentos) {
 
