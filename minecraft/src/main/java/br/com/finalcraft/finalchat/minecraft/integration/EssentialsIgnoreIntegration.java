@@ -17,7 +17,7 @@ public class EssentialsIgnoreIntegration {
     private static final String TARGET_PLUGIN = "Essentials";
 
     public static boolean isPresent() {
-        return EverNifeCore.getPlatform().isPluginLoaded(TARGET_PLUGIN);
+        return EverNifeCore.getPlatform().isPluginEnabled(TARGET_PLUGIN);
     }
 
     /** Idempotent: called at enable and again on every reload. */
