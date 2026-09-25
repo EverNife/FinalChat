@@ -77,7 +77,7 @@ public interface FinalChat extends IECPluginBootstrap {
         EverNifeCore.getEventBus().subscribe(ECPlayerQuitEvent.class,
                 ECSubscribeOptions.ownedBy(pd),
                 event -> {
-                    ChannelManager.playerLeaved(event.getPlayer());
+                    ChannelManager.playerLeft(event.getPlayer());
                     SpyMessage.changeSpyState(event.getPlayer(), "", false);
                 });
     }

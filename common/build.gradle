@@ -2,7 +2,7 @@
 // every command that does not touch a server-specific API. It must NEVER import Bukkit or Hytale
 // types - only the EverNifeCore platform-agnostic API.
 //
-// This is also the PUBLISHED module: FancyChannel, ThirdPartTagsParser, FancyPlayerData,
+// This is also the PUBLISHED module: FancyChannel, ThirdPartyTagsParser, FancyPlayerData,
 // ChannelManager, FinalChatApi and FinalChatSendChannelMessageEvent all live here, and sibling
 // plugins extend/consume them.
 //

@@ -2,7 +2,7 @@ package br.com.finalcraft.finalchat.common.util;
 
 import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
 import br.com.finalcraft.evernifecore.fancytext.FancyText;
-import br.com.finalcraft.finalchat.common.integration.ThirdPartTagsParser;
+import br.com.finalcraft.finalchat.common.integration.ThirdPartyTagsParser;
 import br.com.finalcraft.finalchat.common.placeholders.PlaceHolderIntegration;
 
 import java.util.List;
@@ -21,7 +21,7 @@ public class FancyTextUtil {
     }
 
     private static String parseThings(String theText, FPlayer sender) {
-        return ThirdPartTagsParser.parseThirdParts(PlaceHolderIntegration.parsePlaceholder(theText, sender), sender, null);
+        return ThirdPartyTagsParser.parseThirdPartyTags(PlaceHolderIntegration.parsePlaceholder(theText, sender), sender, null);
     }
 
     public static String textOnly(List<FancyText> fancyTextList) {

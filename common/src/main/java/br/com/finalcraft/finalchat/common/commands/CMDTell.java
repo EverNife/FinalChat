@@ -33,7 +33,7 @@ public class CMDTell {
 
     @FCLocale(lang = LocaleType.PT_BR, text = "§4§l ▶ §cVocê não tem ninguem para responder nesse momento!")
     @FCLocale(lang = LocaleType.EN_US, text = "§4§l ▶ §cYou do not have anyone to answer right now!")
-    public static LocaleMessage YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER;
+    public static LocaleMessage YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER;
 
     @FinalCMD(
             aliases = {"reply", "responder", "r"},
@@ -46,7 +46,7 @@ public class CMDTell {
                 : EverNifeCore.getPlatform().getPlayer(playerData.getLastWhisperer());
 
         if (target == null || !ChatPlatformBridge.get().canSee(player, target)) {
-            YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER.send(player);
+            YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER.send(player);
             return;
         }
 

@@ -22,7 +22,7 @@ public class ChannelManager {
         }
     }
 
-    public static void playerLeaved(FPlayer player) {
+    public static void playerLeft(FPlayer player) {
         for (FancyChannel fancyChannel : FancyChannelController.getAllChannels()) {
             fancyChannel.removeMember(player);
         }

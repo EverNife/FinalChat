@@ -1,20 +1,20 @@
 package br.com.finalcraft.finalchat.common.integration.builtin;
 
 import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
-import br.com.finalcraft.finalchat.common.integration.ThirdPartTagsParser;
+import br.com.finalcraft.finalchat.common.integration.ThirdPartyTagsParser;
 import br.com.finalcraft.finalchat.common.placeholders.PlaceHolderIntegration;
 
 /** Resolves the tokens FinalChat itself defines, for servers with no other parser installed. */
-public class DefaultParser extends ThirdPartTagsParser {
+public class DefaultParser extends ThirdPartyTagsParser {
 
     private static final DefaultParser INSTANCE = new DefaultParser();
 
     public static void initialize() {
-        addThirdPartTagsParser(INSTANCE);
+        addThirdPartyTagsParser(INSTANCE);
     }
 
     public static void shutdown() {
-        removeThirdPartTagsParser(INSTANCE);
+        removeThirdPartyTagsParser(INSTANCE);
     }
 
     @Override
