@@ -7,15 +7,18 @@ import br.com.finalcraft.evernifecore.ecplugin.ECBootstrap;
 import br.com.finalcraft.evernifecore.ecplugin.ECPluginData;
 import br.com.finalcraft.evernifecore.ecplugin.IECPluginBootstrap;
 import br.com.finalcraft.evernifecore.eventbus.ECSubscribeOptions;
+import br.com.finalcraft.evernifecore.ignore.IgnoreKind;
 import br.com.finalcraft.evernifecore.playerdata.PDSectionConfiguration;
 import br.com.finalcraft.evernifecore.playerdata.PlayerController;
 import br.com.finalcraft.evernifecore.playerdata.storage.SectionLifecycle;
 import br.com.finalcraft.finalchat.common.commands.CommandRegisterer;
 import br.com.finalcraft.finalchat.common.config.ConfigManager;
 import br.com.finalcraft.finalchat.common.config.data.FancyPlayerData;
+import br.com.finalcraft.finalchat.common.config.data.IgnoreData;
 import br.com.finalcraft.finalchat.common.integration.builtin.DefaultParser;
 import br.com.finalcraft.finalchat.common.platform.ChatPlatformBridge;
 import br.com.finalcraft.finalchat.common.util.ChannelManager;
+import br.com.finalcraft.finalchat.common.util.IgnoreUtil;
 import br.com.finalcraft.finalchat.common.util.messages.SpyMessage;
 
 /**
@@ -54,6 +57,10 @@ public interface FinalChat extends IECPluginBootstrap {
                 .builder(pd, FancyPlayerData.class, "chatsession")
                 .lifecycle(SectionLifecycle.RESIDENT)
                 .build());
+        PlayerController.registerPDSectionCfg(pd, IgnoreData.class, "chatignores");
+
+        //Private messages ride on CHAT through the core's kind hierarchy, so one provider covers both.
+        EverNifeCore.getProviders().getIgnores().setProvider(IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
 
         getLog().info("Registering commands...");
         CommandRegisterer.registerCommands(pd, true);
@@ -84,6 +91,7 @@ public interface FinalChat extends IECPluginBootstrap {
 
     @Override
     default void onECPluginShutdown() {
+        EverNifeCore.getProviders().getIgnores().removeProvider(IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
         DefaultParser.shutdown();
         ChatPlatformBridge.use(null);
     }

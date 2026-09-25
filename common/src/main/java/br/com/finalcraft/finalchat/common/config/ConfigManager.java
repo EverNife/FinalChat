@@ -4,7 +4,6 @@ import br.com.finalcraft.evernifecore.config.ConfigFactory;
 import br.com.finalcraft.evernifecore.ecplugin.ECPluginData;
 import br.com.finalcraft.evernifecore.locale.FCLocaleManager;
 import br.com.finalcraft.everyconfig.config.Config;
-import br.com.finalcraft.finalchat.common.FinalChat;
 import br.com.finalcraft.finalchat.common.commands.CMDMuteAll;
 import br.com.finalcraft.finalchat.common.commands.CMDTell;
 import br.com.finalcraft.finalchat.common.commands.CoreCommand;
@@ -14,7 +13,6 @@ import br.com.finalcraft.finalchat.common.config.fancychat.FancyTag;
 import br.com.finalcraft.finalchat.common.config.fancychat.TellTag;
 import br.com.finalcraft.finalchat.common.messages.FChatMessages;
 import br.com.finalcraft.finalchat.common.util.ChannelManager;
-import br.com.finalcraft.finalchat.common.util.IgnoreUtil;
 
 import java.util.Arrays;
 
@@ -25,19 +23,13 @@ import java.util.Arrays;
 public class ConfigManager {
 
     public static Config mainConfig;
-    public static Config dataStore;
 
     public static Config getMainConfig() {
         return mainConfig;
     }
 
-    public static Config getDataStore() {
-        return dataStore;
-    }
-
     public static void initialize(ECPluginData plugin) {
-        mainConfig  = ConfigFactory.open(plugin, "config.yml");
-        dataStore   = ConfigFactory.open(plugin, "DataStore.yml");
+        mainConfig = ConfigFactory.open(plugin, "config.yml");
 
         loadState();
 
@@ -53,7 +45,6 @@ public class ConfigManager {
 
     public static void reload() {
         mainConfig.reload();
-        dataStore.reload();
         loadState();
     }
 
@@ -64,12 +55,6 @@ public class ConfigManager {
         TellTag.initialize();                   //Read the TellTag
         FancyChannelController.initialize();    //Read the channels
         ChannelManager.refresh();               //Seat everyone who is online into them
-
-        try {
-            IgnoreUtil.initialize();            //Read the ignore lists
-        } catch (Exception e) {
-            FinalChat.get().getLog().warning("Could not read the ignore lists from DataStore.yml. {}", e);
-        }
     }
 
     /**

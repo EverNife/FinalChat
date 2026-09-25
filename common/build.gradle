@@ -20,6 +20,14 @@ dependencies {
     // ECEvent has no agnostic implementation, so `extends ECEvent implements IECEvent` compiles
     // against the stub and links against the platform's real class at runtime. Never packaged.
     compileOnly 'br.com.finalcraft:evernifecore-api-contracts:3.0.1'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'br.com.finalcraft:evernifecore-common-tests:3.0.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 java {

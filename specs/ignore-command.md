@@ -1,6 +1,7 @@
 # Ignore command and its own storage
 
-Status: to implement. Owner of the decision: the plugin owner (2026-09-24).
+Status: implemented in 2.0.1 (`IgnoreData`, `IgnoreUtil`, `CoreCommand.ignore`). Owner of the decision:
+the plugin owner (2026-09-24).
 
 ## Why
 
@@ -17,16 +18,19 @@ other plugins can call.
 ## Behaviour
 
 1. **`/chat ignore <player>`** toggles `<player>` in the sender's ignore list and answers with one of
-   two locale messages: added, or removed. The argument is an `FPlayer` (online or offline, resolved
-   by the core's player parser); ignoring yourself is refused with its own message.
+   two locale messages: added, or removed. The argument is a `PlayerData` (online or offline, resolved
+   by the core's player-data parser); ignoring yourself is refused with its own message.
 2. **`/chat ignore`** with no argument lists the names the sender ignores (or a "nobody" message).
-3. Permission: `finalchat.command.ignore`, declared in `PermissionNodes`, `default: true` semantics
-   (the command works for every player unless an operator denies the node).
-4. **Storage**: a persisted `PDSection` of its own (not `FancyPlayerData`, which is session-only and
-   RESIDENT), holding the ignored players by **UUID**. Names are resolved for display only, so a
-   rename does not drop an entry.
-5. **Filtering**: `IgnoreUtil.isIgnoring(FPlayer, FPlayer)` answers from this section when no external
-   source is installed. Public channel lines and private messages (`/ftell`, `/reply`) both respect it:
+3. Permission: none, like `/ftell` and `/reply` - every player can ignore. A declared node would be
+   born false and hide the command from ordinary players.
+4. **Storage**: a persisted `PDSection` of its own, `IgnoreData` under the section id `chatignores`
+   (not `FancyPlayerData`, which is session-only and RESIDENT), holding the ignored players by
+   **UUID**. Names are resolved for display only, so a rename does not drop an entry.
+5. **Filtering**: FinalChat registers `IgnoreUtil.CHAT_PROVIDER` as the EverNifeCore provider of
+   `IgnoreKind.CHAT` (`ECIgnores`) on enable and removes it on shutdown; it answers from this section
+   when no external source is installed. `IgnoreKind.PRIVATE_MESSAGE` asks the `CHAT` provider too,
+   so one provider covers both, and any other plugin asking the core gets the same answer.
+   `IgnoreUtil.isIgnoring(FPlayer, FPlayer)` asks the core for `CHAT`. Public channel lines and private messages (`/ftell`, `/reply`) both respect it:
    an ignored sender's public line is not shown to the ignoring player, and a private message to a
    player who ignores the sender is refused with a message to the sender. The private-message half is
    new: until now `PrivateMessage` never consulted the ignore list.
@@ -35,9 +39,10 @@ other plugins can call.
    it tells the player to use that plugin's ignore command. Two lists disagreeing is worse than
    either.
 7. **API**: `IgnoreUtil` gains `ignore(FPlayer owner, UUID target)`, `unignore(FPlayer owner, UUID
-   target)` and `getIgnored(FPlayer owner)`, backed by the same section, so a sibling plugin can do
-   what the removed `ignorePlayer` promised.
-8. **`DataStore.yml`**: the `IgnoreList` block is no longer read once the section exists. FinalChat is
+   target)` and `getIgnored(FPlayer owner)`, backed by the same section (the owner must be loaded),
+   so a sibling plugin can do what the removed `ignorePlayer` promised. The command works on the
+   same section methods (`IgnoreData.ignore/unignore/getIgnored`).
+8. **`DataStore.yml`**: no longer opened; its `IgnoreList` block is not read. FinalChat is
    not on the list of plugins that import 2.x data, so there is no import; production servers never
    created the file.
 9. Works on every platform the `:common` module runs on: nothing in the command, the section or the
@@ -59,5 +64,8 @@ other plugins can call.
       points to the Essentials command; filtering follows Essentials.
 - [ ] A unit test covers the toggle (add, remove, self-refusal) and `isIgnoring` without an external
       source, over the section alone.
-- [ ] `IgnoreUtil.ignore`/`unignore`/`getIgnored` are public, documented, and used by the command
-      itself.
+- [ ] `IgnoreUtil.ignore`/`unignore`/`getIgnored` are public and documented, over the section the
+      command writes.
+- [ ] Another plugin calling `EverNifeCore.getProviders().getIgnores().isIgnoring(alice, bob,
+      IgnoreKind.PRIVATE_MESSAGE)` gets `true` while Alice ignores Bob; after FinalChat is disabled
+      the core answers `false`.

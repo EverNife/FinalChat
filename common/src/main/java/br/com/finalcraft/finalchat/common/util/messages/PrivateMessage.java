@@ -10,6 +10,7 @@ import br.com.finalcraft.finalchat.common.config.data.FancyPlayerData;
 import br.com.finalcraft.finalchat.common.config.fancychat.TellTag;
 import br.com.finalcraft.finalchat.common.messages.FChatMessages;
 import br.com.finalcraft.finalchat.common.util.FancyTextUtil;
+import br.com.finalcraft.finalchat.common.util.IgnoreUtil;
 import br.com.finalcraft.finalchat.common.util.MuteUtil;
 
 import java.util.Arrays;
@@ -21,6 +22,13 @@ public class PrivateMessage {
         if (MuteUtil.isMuted(sender)) {
             FChatMessages.YOU_ARE_MUTED
                     .addPlaceholder("reason", MuteUtil.getMuteMessage(sender))
+                    .send(sender);
+            return;
+        }
+
+        if (IgnoreUtil.isIgnoringPrivateMessages(target, sender)) {
+            FChatMessages.YOU_ARE_IGNORED
+                    .addPlaceholder("player", target.getName())
                     .send(sender);
             return;
         }

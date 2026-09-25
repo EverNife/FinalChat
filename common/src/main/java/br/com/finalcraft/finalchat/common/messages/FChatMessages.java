@@ -22,4 +22,8 @@ public class FChatMessages {
     @FCLocale(lang = LocaleType.PT_BR, text = "§6§l ▶ §cNão tem ninguém perto de você para receber essa mensagem...")
     public static LocaleMessage NOBODY_CLOSE_ENOUGH;
 
+    @FCLocale(lang = LocaleType.PT_BR, text = "§4§l ▶ §e${player}§c está ignorando você.")
+    @FCLocale(lang = LocaleType.EN_US, text = "§4§l ▶ §e${player}§c is ignoring you.")
+    public static LocaleMessage YOU_ARE_IGNORED;
+
 }
