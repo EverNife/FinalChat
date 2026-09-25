@@ -38,8 +38,9 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **`FancyChannel` stays a global argument type**, so any plugin's command can declare it.
 - **A locked channel survives `/chat reload`**; only a channel removed from `config.yml` sends its
   players back to Global.
-- **Locale placeholders use `${name}`.** A `lang_XX.yml` already written on a server keeps the old
-  `%name%` text until it is edited.
+- **Locale placeholders use `${name}` and a lang key was renamed (below).** Delete FinalChat's
+  `localization/lang_XX.yml` files so new ones are generated with the current keys and placeholders;
+  if you customized a text, apply it again in the new file.
 - **Messages that were Portuguese text in the code are lang keys**, with the same text.
 - **Console log lines are in English.**
 - **The MassiveCore Factions tokens (`{faction-*}`) are no longer resolved** and the
@@ -51,8 +52,8 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **Misspelled public names are fixed:** `ThirdPartTagsParser` is `ThirdPartyTagsParser` (with
   `parseThirdPartyTags`, `addThirdPartyTagsParser`, `removeThirdPartyTagsParser`),
   `ChannelManager.playerLeaved` is `playerLeft`, and the `/reply` message key
-  `YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` is `YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER` - a text customized under
-  the old key in `lang_XX.yml` must be copied to the new one.
+  `YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` is `YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER` - delete the
+  `lang_XX.yml` files so they are generated again with the new key.
 - **A failing Essentials ignore call drops Essentials' list until the next reload** with one warning,
   and FinalChat's own list answers, instead of a stack trace on every chat line.
 

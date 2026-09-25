@@ -5,7 +5,7 @@ Status: pending review (the owner replaces it with "approved <date>"). Anything 
 | Surface | Before | After | Why |
 |---|---|---|---|
 | Command | `/whispper` (alias of the private message) | `/whisper`; the other aliases (`/ftell`, `/tell`, `/t`, `/w`, `/m`, `/msg`, `/private`) are unchanged | typo in the alias |
-| Placeholder | lang keys used `%channel_name%`, `%reason%`, `%channel%`, `%spy_status%` | `${channel_name}`, `${reason}`, `${channel}`, `${spy_status}`; a `lang_XX.yml` already on a server keeps the old text until edited | 3.x locale placeholder syntax |
+| Placeholder | lang keys used `%channel_name%`, `%reason%`, `%channel%`, `%spy_status%` | `${channel_name}`, `${reason}`, `${channel}`, `${spy_status}`; delete FinalChat's `lang_XX.yml` so a new one is generated with them | 3.x locale placeholder syntax |
 | Placeholder | chat tokens `{faction-name}`, `{faction-owner}`, `{faction-kdr}`, `{faction-kills}`, `{faction-deaths}`, `{faction-lifetime}`, `{faction-motd}`, `{faction-description}` (MassiveCore Factions) | not resolved; the text stays literal | the Factions integration is gone; no server runs MassiveCore |
 | Placeholder | `{player-prefix}`: the player's CustomTag when one was active, else `%vault_prefix%` | always `%vault_prefix%` (PlaceholderAPI) | the CustomTag subsystem never loaded; per-player tags live in the FinalTags plugin |
 | Config | `ConfigVersion` gate: when it differed from 3, every default was written again on each boot | no version key; only missing keys are seeded, operator edits are kept | the gate never closed (production had `ConfigVersion: 1`) |
@@ -56,7 +56,7 @@ Status: pending review (the owner replaces it with "approved <date>"). Anything 
 | Public API | `CommandRegisterer.registerCommands(JavaPlugin, boolean)` | `registerCommands(ECPluginData, boolean)` | 3.x plugin handle |
 | Public API | `FancyPlayerData(PlayerData)`, `savePDSection()` | no-arg constructor; `savePDSection()` gone; registered as section `chatsession`, kept in memory for the whole session | 3.x player data |
 | Public API | `ArgParserFancyChannel.parserArgument(CommandSender, Argumento)` | `parse(ParseCall)` -> `ParseResult<FancyChannel>`; still registered as a global parser, now owned by FinalChat, so the core drops it when FinalChat disables | 3.x argument parser API |
-| Public API | `CMDTell.YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` | `CMDTell.YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER`; the lang key follows the field, so a text customized under the old key must be copied to the new one | "answer" misspelled |
+| Public API | `CMDTell.YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` | `CMDTell.YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER`; the lang key follows the field; delete the `lang_XX.yml` so a new one is generated with it | "answer" misspelled |
 | Public API | `ArgParserFancyChannel.CHANNEL_NOT_FOUND` `private static` | `public static` | same visibility as every other `@FCLocale` message in the plugin |
 | Public API | command methods `CMDTell.tell/reply`, `CMDChannelLock.lockChannel`, `CMDInChannel.inChannel`, `CoreCommand.spy` take `Player`; `CMDMuteAll.mute`, `CoreCommand.reload` take `CommandSender` | `FPlayer` / `FCommandSender`; `CoreCommand.spy` no longer takes `MultiArgumentos` | 3.x command engine |
 | Public API | `FancyChatListener` (`listener`), with `onJoin(ECFullyLoggedInEvent)` and `onQuit(PlayerQuitEvent)` | `minecraft.listener.FancyChatListener`, `onChat` only; join and quit are handled on the event bus by the shared bootstrap | join and quit are platform-neutral |
