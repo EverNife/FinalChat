@@ -11,6 +11,18 @@ live in a platform-neutral `common` module; the Bukkit plugin adds the public-ch
 Essentials ignore hook, and a Hytale plugin runs private messages and channel commands. Contract
 changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 
+### Added
+
+- **`/chat ignore [player]`** toggles a player in your ignore list (online or offline) and, without a
+  player, lists who you ignore. Every player can use it. The list is kept per player, by uuid, in the
+  `chatignores` player-data section. While Essentials' ignore list is in use the command changes
+  nothing and points to `/ignore`.
+- **Private messages respect ignores:** `/ftell` and `/reply` to a player who ignores you are refused
+  with a message.
+- **FinalChat answers the EverNifeCore ignore registry** for chat (and, through it, private
+  messages), so other plugins that ask the core honour the same list. `IgnoreUtil.ignore`,
+  `unignore` and `getIgnored` let a plugin edit and read it.
+
 ### Changed
 
 - **The public API takes `FPlayer` and `FCommandSender`** instead of Bukkit's `Player` and
@@ -33,8 +45,16 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **The MassiveCore Factions tokens (`{faction-*}`) are no longer resolved** and the
   `TagFormats.factions-prefix` tag is no longer seeded; no server runs MassiveCore. The `Factions`
   soft dependency stays in `plugin.yml`.
-- **`IgnoreUtil.ignorePlayer` is gone until the ignore command lands.** It had no caller and broke on
-  use; the command, its storage and its write API are specified in `specs/ignore-command.md`.
+- **Ignore lists moved out of `DataStore.yml`.** The file is no longer created or read; its
+  `IgnoreList` block, which nothing ever wrote, is not imported. `IgnoreUtil.ignorePlayer` gave way to
+  `ignore`/`unignore`/`getIgnored`.
+- **Misspelled public names are fixed:** `ThirdPartTagsParser` is `ThirdPartyTagsParser` (with
+  `parseThirdPartyTags`, `addThirdPartyTagsParser`, `removeThirdPartyTagsParser`),
+  `ChannelManager.playerLeaved` is `playerLeft`, and the `/reply` message key
+  `YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` is `YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER` - a text customized under
+  the old key in `lang_XX.yml` must be copied to the new one.
+- **A failing Essentials ignore call drops Essentials' list until the next reload** with one warning,
+  and FinalChat's own list answers, instead of a stack trace on every chat line.
 
 ### Fixed
 
