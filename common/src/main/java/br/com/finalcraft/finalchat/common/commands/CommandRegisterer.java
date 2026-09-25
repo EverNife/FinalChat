@@ -13,7 +13,7 @@ public class CommandRegisterer {
     public static void registerCommands(ECPluginData ecPluginData, boolean firstLoad) {
 
         if (firstLoad) {
-            ArgParserManager.addGlobalParser(FancyChannel.class, ArgParserFancyChannel.class);
+            ArgParserManager.addGlobalParser(ecPluginData, FancyChannel.class, ArgParserFancyChannel.class);
 
             registerOrWarn(ecPluginData, CoreCommand.class);
             registerOrWarn(ecPluginData, CMDTell.class);
