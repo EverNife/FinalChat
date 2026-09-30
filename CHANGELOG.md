@@ -16,8 +16,9 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **`/chat ignore [player]`** toggles a player in your ignore list (online or offline) and, without a
   player, lists who you ignore. It needs `finalchat.command.ignore`, which no one but an op holds
   until you grant it - give it to the default group so ordinary players can use it. The list is kept
-  per player, by uuid, in the `chatignores` player-data section, loaded when the player logs in. While Essentials' ignore list is in use the command changes
-  nothing and points to `/ignore`.
+  per player, by uuid, in the `chatignores` player-data section, loaded when the player logs in or
+  when FinalChat enables while he is online. While Essentials' ignore list is in use the command
+  changes nothing and points to `/ignore`.
 - **Private messages respect ignores:** `/ftell` and `/reply` to a player who ignores you are refused
   with a message.
 - **FinalChat answers the EverNifeCore ignore registry** for chat (and, through it, private

@@ -26,8 +26,9 @@ other plugins can call.
 4. **Storage**: a persisted `PDSection` of its own, `IgnoreData` under the section id `chatignores`
    (not `FancyPlayerData`, which is session-only and RESIDENT), holding the ignored players by
    **UUID**. Names are resolved for display only, so a rename does not drop an entry. The section is
-   `LAZY`: the login subscriber loads a player's list asynchronously, without holding the login, and
-   an offline player's list is loaded only when something asks for it.
+   `LAZY`: the login subscriber loads a player's list asynchronously, without holding the login, the
+   enable does the same for whoever is already online, and an offline player's list is loaded only
+   when something asks for it.
 5. **Filtering**: FinalChat registers `IgnoreUtil.CHAT_PROVIDER` as the EverNifeCore provider of
    `IgnoreKind.CHAT` (`ECIgnores`) on enable and removes it on shutdown; it answers from this section
    when no external source is installed. The synchronous answer (chat, private messages) reads

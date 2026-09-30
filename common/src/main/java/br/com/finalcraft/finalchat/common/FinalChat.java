@@ -1,6 +1,7 @@
 package br.com.finalcraft.finalchat.common;
 
 import br.com.finalcraft.evernifecore.EverNifeCore;
+import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
 import br.com.finalcraft.evernifecore.api.events.player.ECPlayerFullyLoggedInEvent;
 import br.com.finalcraft.evernifecore.api.events.player.ECPlayerQuitEvent;
 import br.com.finalcraft.evernifecore.ecplugin.ECBootstrap;
@@ -72,6 +73,16 @@ public interface FinalChat extends IECPluginBootstrap {
 
         getLog().info("Subscribing on the event bus...");
         subscribeToTheBus(pd);
+
+        //A player already online when the plugin enables never fires the login event, and a LAZY
+        //section is not loaded at bind: pull the list in now or chat ignores him until he relogs
+        for (FPlayer online : EverNifeCore.getPlatform().getOnlinePlayers()) {
+            PlayerController.getPDSection(online, IgnoreData.class)
+                    .exceptionally(error -> {
+                        getLog().warning("Could not load the ignore list of {}: {}", online.getName(), error);
+                        return null;
+                    });
+        }
 
         DefaultParser.initialize();
     }
