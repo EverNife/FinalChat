@@ -69,6 +69,10 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   `/<channel>` are not affected.
 - **The console prints `FinalChat successfully enabled!`** after each enable, and warns when a
   command cannot be registered or a player's ignore list cannot be loaded.
+- **`/chat <unknown>` lists the subcommands you may use** instead of the parameter error.
+- **`config.yml` gains a `DebugMode.enabled: false` block**, seeded by EverNifeCore on every enable.
+- **Disabling FinalChat unregisters its commands, listeners and parsers**, a server stop included,
+  with one console warning per command label and alias and one line per player-data section.
 
 ### Fixed
 
