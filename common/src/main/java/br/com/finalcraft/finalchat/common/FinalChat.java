@@ -57,7 +57,12 @@ public interface FinalChat extends IECPluginBootstrap {
                 .builder(pd, FancyPlayerData.class, "chatsession")
                 .lifecycle(SectionLifecycle.RESIDENT)
                 .build());
-        PlayerController.registerPDSectionCfg(pd, IgnoreData.class, "chatignores");
+        //LAZY: the async ignore answer loads an offline player's list on demand, and the login
+        //subscriber pulls an online player's list in without holding the login up.
+        PlayerController.registerPDSectionCfg(PDSectionConfiguration
+                .builder(pd, IgnoreData.class, "chatignores")
+                .lifecycle(SectionLifecycle.LAZY)
+                .build());
 
         //Private messages ride on CHAT through the core's kind hierarchy, so one provider covers both.
         EverNifeCore.getProviders().getIgnores().setProvider(IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
@@ -72,14 +77,23 @@ public interface FinalChat extends IECPluginBootstrap {
     }
 
     /**
-     * Channel membership follows login and quit, and both events are platform-agnostic - so the
-     * seating is taken here rather than in a platform listener, and every platform gets it.
-     * Subscriptions are taken in this plugin's name, so the default pre-shutdown drains them.
+     * Channel membership and the player's ignore list follow login and quit, and both events are
+     * platform-agnostic - so they are handled here rather than in a platform listener, and every
+     * platform gets them. Subscriptions are taken in this plugin's name, so the default pre-shutdown
+     * drains them.
      */
     default void subscribeToTheBus(ECPluginData pd) {
         EverNifeCore.getEventBus().subscribe(ECPlayerFullyLoggedInEvent.class,
                 ECSubscribeOptions.ownedBy(pd),
-                event -> ChannelManager.playerJoined(event.getPlayer()));
+                event -> {
+                    ChannelManager.playerJoined(event.getPlayer());
+                    //The chat filter reads ignore lists from memory only
+                    PlayerController.getPDSection(event.getPlayer(), IgnoreData.class)
+                            .exceptionally(error -> {
+                                getLog().warning("Could not load the ignore list of {}: {}", event.getPlayer().getName(), error);
+                                return null;
+                            });
+                });
 
         EverNifeCore.getEventBus().subscribe(ECPlayerQuitEvent.class,
                 ECSubscribeOptions.ownedBy(pd),

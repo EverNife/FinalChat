@@ -12,12 +12,14 @@ import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
 import java.util.Collections;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Who does not want to hear whom. FinalChat answers the core's {@link IgnoreKind#CHAT} question
  * (which also covers private messages) through {@link #CHAT_PROVIDER}, from each player's
- * {@link IgnoreData}. A server running a plugin that already owns ignores hands it in through
- * {@link #useSource} and that answer wins - two ignore lists disagreeing is worse than either.
+ * {@link IgnoreData}: the synchronous answer reads memory only, the asynchronous one loads an
+ * offline ignorer's list from storage. A server running a plugin that already owns ignores hands it
+ * in through {@link #useSource} and that answer wins - two ignore lists disagreeing is worse than either.
  */
 public class IgnoreUtil {
 
@@ -27,7 +29,21 @@ public class IgnoreUtil {
     }
 
     /** Registered by the plugin for {@link IgnoreKind#CHAT} on enable and removed on shutdown. */
-    public static final IIgnoreProvider CHAT_PROVIDER = IgnoreUtil::answer;
+    public static final IIgnoreProvider CHAT_PROVIDER = new IIgnoreProvider() {
+        @Override
+        public boolean isIgnoring(UUID ignorer, UUID ignored) {
+            return answer(ignorer, ignored);
+        }
+
+        @Override
+        public CompletableFuture<Boolean> isIgnoringAsync(UUID ignorer, UUID ignored) {
+            if (source != null) { //the installed source only knows online players, and answers at once
+                return CompletableFuture.completedFuture(answer(ignorer, ignored));
+            }
+            return PlayerController.getPDSection(ignorer, IgnoreData.class)
+                    .thenApply(data -> data != null && data.isIgnoring(ignored));
+        }
+    };
 
     private static volatile IgnoreSource source;
 
@@ -100,7 +116,7 @@ public class IgnoreUtil {
                         + "falling back to FinalChat's own list until the next reload. {}", t);
             }
         }
-        //Memory only: the ignorer is online whenever a line reaches them, so their section is loaded.
+        //Memory only: a line reaches an online ignorer, whose section the login pulled in.
         IgnoreData data = loaded(ignorer);
         return data != null && data.isIgnoring(ignored);
     }
