@@ -21,14 +21,18 @@ other plugins can call.
    two locale messages: added, or removed. The argument is a `PlayerData` (online or offline, resolved
    by the core's player-data parser); ignoring yourself is refused with its own message.
 2. **`/chat ignore`** with no argument lists the names the sender ignores (or a "nobody" message).
-3. Permission: none, like `/ftell` and `/reply` - every player can ignore. A declared node would be
-   born false and hide the command from ordinary players.
+3. Permission: `finalchat.command.ignore` (`PermissionNodes.COMMAND_IGNORE`). Like every node it is
+   born false, so the owner grants it to the default group for ordinary players to ignore.
 4. **Storage**: a persisted `PDSection` of its own, `IgnoreData` under the section id `chatignores`
    (not `FancyPlayerData`, which is session-only and RESIDENT), holding the ignored players by
-   **UUID**. Names are resolved for display only, so a rename does not drop an entry.
+   **UUID**. Names are resolved for display only, so a rename does not drop an entry. The section is
+   `LAZY`: the login subscriber loads a player's list asynchronously, without holding the login, and
+   an offline player's list is loaded only when something asks for it.
 5. **Filtering**: FinalChat registers `IgnoreUtil.CHAT_PROVIDER` as the EverNifeCore provider of
    `IgnoreKind.CHAT` (`ECIgnores`) on enable and removes it on shutdown; it answers from this section
-   when no external source is installed. `IgnoreKind.PRIVATE_MESSAGE` asks the `CHAT` provider too,
+   when no external source is installed. The synchronous answer (chat, private messages) reads
+   memory only; the asynchronous one (`isIgnoringAsync`, for a caller that can wait) loads an offline
+   ignorer's section from storage. `IgnoreKind.PRIVATE_MESSAGE` asks the `CHAT` provider too,
    so one provider covers both, and any other plugin asking the core gets the same answer.
    `IgnoreUtil.isIgnoring(FPlayer, FPlayer)` asks the core for `CHAT`. Public channel lines and private messages (`/ftell`, `/reply`) both respect it:
    an ignored sender's public line is not shown to the ignoring player, and a private message to a
@@ -66,6 +70,9 @@ other plugins can call.
       source, over the section alone.
 - [ ] `IgnoreUtil.ignore`/`unignore`/`getIgnored` are public and documented, over the section the
       command writes.
+- [ ] A player without `finalchat.command.ignore` is refused by `/chat ignore`.
+- [ ] A unit test proves `CHAT_PROVIDER.isIgnoringAsync` answers from storage for an ignorer who is
+      not in memory, while the synchronous answer stays memory-only.
 - [ ] Another plugin calling `EverNifeCore.getProviders().getIgnores().isIgnoring(alice, bob,
       IgnoreKind.PRIVATE_MESSAGE)` gets `true` while Alice ignores Bob; after FinalChat is disabled
       the core answers `false`.

@@ -14,13 +14,15 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 ### Added
 
 - **`/chat ignore [player]`** toggles a player in your ignore list (online or offline) and, without a
-  player, lists who you ignore. Every player can use it. The list is kept per player, by uuid, in the
-  `chatignores` player-data section. While Essentials' ignore list is in use the command changes
+  player, lists who you ignore. It needs `finalchat.command.ignore`, which no one but an op holds
+  until you grant it - give it to the default group so ordinary players can use it. The list is kept
+  per player, by uuid, in the `chatignores` player-data section, loaded when the player logs in. While Essentials' ignore list is in use the command changes
   nothing and points to `/ignore`.
 - **Private messages respect ignores:** `/ftell` and `/reply` to a player who ignores you are refused
   with a message.
 - **FinalChat answers the EverNifeCore ignore registry** for chat (and, through it, private
-  messages), so other plugins that ask the core honour the same list. `IgnoreUtil.ignore`,
+  messages), so other plugins that ask the core honour the same list - for an offline player too,
+  when they ask asynchronously. `IgnoreUtil.ignore`,
   `unignore` and `getIgnored` let a plugin edit and read it.
 
 ### Changed
@@ -56,6 +58,16 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   `lang_XX.yml` files so they are generated again with the new key.
 - **A failing Essentials ignore call drops Essentials' list until the next reload** with one warning,
   and FinalChat's own list answers, instead of a stack trace on every chat line.
+- **`/chat reload` answers the console too, and plays no sound.**
+- **A command that throws answers the sender with a message** and logs the cause, instead of the
+  server's generic error.
+- **A player-only command run from the console answers** "Only a player can use this - it needs
+  somebody standing in the world." instead of "Only players can use this command!.".
+- **A word starting with `-` in `/chat spy`, `/chat ignore`, `/channellock` or `/muteall` is read as
+  a flag and refused**; write `--` before it to keep it as text. Messages in `/ftell`, `/reply` and
+  `/<channel>` are not affected.
+- **The console prints `FinalChat successfully enabled!`** after each enable, and warns when a
+  command cannot be registered or a player's ignore list cannot be loaded.
 
 ### Fixed
 
