@@ -102,7 +102,8 @@ public class CoreCommand {
 
     /** Toggles {@code target} in the sender's own ignore list, or lists it when no player is given. */
     @FinalCMD.SubCMD(
-            subcmd = "ignore"
+            subcmd = "ignore",
+            permission = PermissionNodes.COMMAND_IGNORE
     )
     public void ignore(FPlayer player, IgnoreData ignoreData, @Arg("[player]") PlayerData target) {
         //Another plugin's list answers the core, so a change here would never be heard
