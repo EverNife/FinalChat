@@ -17,8 +17,7 @@ import br.com.finalcraft.finalchat.common.util.messages.PrivateMessage;
 public class CMDTell {
 
     @FinalCMD(
-            aliases = {"ftell", "tell", "whisper", "t", "w", "m", "msg", "private"},
-            flags = false //a message is free text: "-lol" is a word, not a flag
+            aliases = {"ftell", "tell", "whisper", "t", "w", "m", "msg", "private"}
     )
     public void tell(FPlayer player, MultiArgumentos argumentos, @Arg("<Player>") FPlayer target, @Arg("<msg>") String message) {
         message = argumentos.joinStringArgs(1);
@@ -36,8 +35,7 @@ public class CMDTell {
     public static LocaleMessage YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER;
 
     @FinalCMD(
-            aliases = {"reply", "responder", "r"},
-            flags = false
+            aliases = {"reply", "responder", "r"}
     )
     public void reply(FPlayer player, FancyPlayerData playerData, MultiArgumentos argumentos, @Arg("<msg>") String message) {
 
