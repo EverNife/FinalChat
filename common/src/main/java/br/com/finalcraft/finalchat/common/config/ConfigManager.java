@@ -49,6 +49,7 @@ public class ConfigManager {
     }
 
     private static void loadState() {
+        FinalChatSettings.load(mainConfig);
         seedDefaults();
 
         FancyTag.initialize();                  //Read the tags
@@ -58,17 +59,10 @@ public class ConfigManager {
     }
 
     /**
-     * Seeds whatever config.yml is missing. There is no version gate: {@code getOrSetValueIfAbsent}
-     * only writes keys that are not there, so an operator's edits and additions survive untouched.
+     * Seeds the example entries of the two owner-named blocks, key by key so an entry the owner renamed
+     * or removed is not forced back, then persists everything seeded - the settings bean included.
      */
     private static void seedDefaults() {
-        mainConfig.getOrSetValueIfAbsent("Settings.globalChannelName", "Global");
-        mainConfig.getOrSetValueIfAbsent("Settings.defaultChannelName", "Global");
-
-        mainConfig.getOrSetValueIfAbsent("TellTag.sender-format", " {sender} &b-> &r{receiver}&r > &f");
-        mainConfig.getOrSetValueIfAbsent("TellTag.receiver-format", " {sender} &c-> &r{receiver}&r > &f");
-        mainConfig.getOrSetValueIfAbsent("TellTag.hover-messages", Arrays.asList("&3Isso é uma mensagem privada!", "This is a private message"));
-
         mainConfig.getOrSetValueIfAbsent("TagFormats.ch-global.format", "&7[&aG&7]");
         mainConfig.getOrSetValueIfAbsent("TagFormats.ch-global.run-command", "/ch g");
         mainConfig.getOrSetValueIfAbsent("TagFormats.ch-global.hover-messages", Arrays.asList("&3Channel: &a&oGlobal", "&bCliquei aqui para travar nesse canal de mensagem"));

@@ -3,7 +3,7 @@ package br.com.finalcraft.finalchat.common.config.fancychat;
 import br.com.finalcraft.evernifecore.fancytext.FancyText;
 import br.com.finalcraft.evernifecore.util.FCColorUtil;
 import br.com.finalcraft.finalchat.common.FinalChat;
-import br.com.finalcraft.finalchat.common.config.ConfigManager;
+import br.com.finalcraft.finalchat.common.config.FinalChatSettings;
 
 public class TellTag {
 
@@ -24,13 +24,14 @@ public class TellTag {
     }
 
     public TellTag(){
+        FinalChatSettings.TellTagFormat format = FinalChatSettings.get().getTellTag();
         this.name               = "TellTag";
-        this.sender_format      = ConfigManager.getMainConfig().getString("TellTag.sender-format","");
-        this.receiver_format    = ConfigManager.getMainConfig().getString("TellTag.receiver-format","");
-        this.suggest_command    = ConfigManager.getMainConfig().getString("TellTag.suggest-command","");
+        this.sender_format      = format.getSenderFormat();
+        this.receiver_format    = format.getReceiverFormat();
+        this.suggest_command    = format.getSuggestCommand();
 
         StringBuilder hoverBuilder = new StringBuilder();
-        for (String line : ConfigManager.getMainConfig().getStringList("TellTag.hover-messages")){
+        for (String line : format.getHoverMessages()){
             hoverBuilder.append(line + "\n");
         }
         if (hoverBuilder.toString().isEmpty()){

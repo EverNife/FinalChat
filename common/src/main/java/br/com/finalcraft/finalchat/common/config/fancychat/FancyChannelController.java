@@ -3,6 +3,7 @@ package br.com.finalcraft.finalchat.common.config.fancychat;
 import br.com.finalcraft.evernifecore.commands.finalcmd.FinalCMDManager;
 import br.com.finalcraft.finalchat.common.FinalChat;
 import br.com.finalcraft.finalchat.common.config.ConfigManager;
+import br.com.finalcraft.finalchat.common.config.FinalChatSettings;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -28,8 +29,8 @@ public class FancyChannelController {
 
         mapOfFancyChannels.clear();
 
-        globalChannelName   = ConfigManager.getMainConfig().getString("Settings.globalChannelName");
-        defaultChannelName  = ConfigManager.getMainConfig().getString("Settings.defaultChannelName");
+        globalChannelName   = FinalChatSettings.get().getGeneral().getGlobalChannelName();
+        defaultChannelName  = FinalChatSettings.get().getGeneral().getDefaultChannelName();
 
         for (String fancyChannelName : ConfigManager.getMainConfig().getKeys("ChannelFormats")) {
             FancyChannel fancyChannel = new FancyChannel(fancyChannelName);
