@@ -64,12 +64,18 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
   server's generic error.
 - **A player-only command run from the console answers** "Only a player can use this - it needs
   somebody standing in the world." instead of "Only players can use this command!.".
-- **A word starting with `-` in `/chat spy`, `/chat ignore`, `/channellock` or `/muteall` is read as
-  a flag and refused**; write `--` before it to keep it as text. Messages in `/ftell`, `/reply` and
-  `/<channel>` are not affected.
 - **The console prints `FinalChat successfully enabled!`** after each enable, and warns when a
-  command cannot be registered or a player's ignore list cannot be loaded.
-- **`/chat <unknown>` lists the subcommands you may use** instead of the parameter error.
+  command cannot be registered or a player's ignore list cannot be loaded. The listener line names
+  the new class, `br.com.finalcraft.finalchat.minecraft.listener.FancyChatListener`.
+- **`/chat <unknown>` lists the subcommands you may use** instead of the parameter error; a dashed
+  word there (`/chat --abc`) is such an unknown subcommand. After a subcommand, words starting with
+  `-` stay text in every command, as before.
+- **`config.yml` is written again on every enable and `/chat reload`.** Values and extra keys are
+  kept; the `Settings` and `TellTag` blocks carry the plugin's comments, replacing any comment written
+  there by hand, and a missing `TellTag.suggest-command` is added as `''`. Those two blocks are read
+  through the new `FinalChatSettings` bean (`FinalChatSettings.get()`).
+- **An unreadable `config.yml` is copied to `config.yml.bak`** and FinalChat starts on the defaults,
+  without the old `Failed to load YML file` warning; it was copied to `config.yml.corrupted` before.
 - **`config.yml` gains a `DebugMode.enabled: false` block**, seeded by EverNifeCore on every enable.
 - **Disabling FinalChat unregisters its commands, listeners and parsers**, a server stop included,
   with one console warning per command label and alias and one line per player-data section.
