@@ -8,8 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 Rebuilt on EverNifeCore 3.x: channels, tags, the message pipeline, private messages and every command
 live in a platform-neutral `common` module; the Bukkit plugin adds the public-chat listener and the
-Essentials ignore hook, and a Hytale plugin runs private messages and channel commands. Contract
-changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
+Essentials ignore hook, and a Hytale plugin runs private messages and channel commands.
 
 ### Added
 
@@ -31,7 +30,7 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **The public API takes `FPlayer` and `FCommandSender`** instead of Bukkit's `Player` and
   `CommandSender`, under `br.com.finalcraft.finalchat.common.*`, published as
   `br.com.finalcraft:finalchat-common` with sources and javadoc to the local Maven repository only
-  (1.0.8 was also uploaded to `maven.petrus.dev/public`) - see CONTRACT-CHANGES.md.
+  (1.0.8 was also uploaded to `maven.petrus.dev/public`).
 - **`FinalChatSendChannelMessageEvent` is posted on the EverNifeCore event bus** and keeps its own
   Bukkit handler list, so a Bukkit `@EventHandler` on it still receives it.
 - **`/<channel> <msg>` is raised as `ChannelCommandChatEvent`, a subclass of `AsyncPlayerChatEvent`**
