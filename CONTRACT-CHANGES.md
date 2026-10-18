@@ -19,9 +19,13 @@
 - `/chat reload` keeps every player in the channel he locked, unless that channel was removed from
   `config.yml` (before, everyone went back to Global).
 - `/chat reload` also answers from the console. Console messages are in English.
+- `finalchat.chat.color` no longer keeps colour codes out of chat: an `&` code typed by any player now
+  colours his chat line and his `/ftell` or `/reply`. A `TagFormats` tag with a `placeholderCondition`, which
+  never showed before, now shows when its condition matches.
+- Tab completion of `/ftell` suggests every online player, vanished ones included.
 - Plugins built against FinalChat 1.0.8 must be updated to a version built for this one.
-- The existing permission nodes, the other commands, the channel and tag settings and the chat tokens did
-  not change.
+- The permission node names, the other commands, the channel and tag settings and the chat tokens did not
+  change.
 
 ## Technical changes
 
@@ -44,7 +48,9 @@ Anything not listed is unchanged. "Before" is read on the 1.0.8 sources (commit 
 | Locale | spy on/off answers, the global-mute reason, "nobody close enough" and the channel-lock answer were Portuguese text in the code | lang keys `CHAT_SPY_ENABLED`, `CHAT_SPY_DISABLED`, `GLOBAL_MUTE_REASON`, `NOBODY_CLOSE_ENOUGH`, and `CHANNEL_DEFINED_AS_YOUR_DEFAULT` for the lock; same Portuguese text | operator-editable messages |
 | Behaviour | `/chat reload` cleared every player's locked channel (all back to Global) | the locked channel survives the reload; only a channel removed from config.yml sends its players back to Global | kept as is: a reload re-reads config, it does not reset players |
 | Behaviour | `/<channel> <msg>` stashed the channel on the player and fired an `AsyncPlayerChatEvent` | fires `ChannelCommandChatEvent extends AsyncPlayerChatEvent` (`minecraft`), which carries the channel; every `AsyncPlayerChatEvent` listener still sees it, and two quick lines can no longer swap channels | the stash was read back by another thread |
-| Behaviour | `TagFormats.<tag>.placeholderCondition` never matched (the split on `"\|"` cut every character) | the condition is applied: a tag whose two placeholders differ is left out of the line | bug |
+| Behaviour | `TagFormats.<tag>.placeholderCondition` was split on the regex `"\|"`, which cuts between every character: a tag with a condition was never shown, and every chat line logged `[Info] Error parsing placeholderToCondition [<condition>] from tag [<tag>] and channel [<channel>]` (`util/messages/PublicMessage.java:36-41`) | the condition is applied: the tag shows when its two placeholders resolve to the same text (ignoring case) and is left out otherwise; only a condition without a `\|` logs, as the warning `Could not read the placeholderCondition [<condition>] of tag [<tag>] on channel [<channel>] - it must be two placeholders separated by a '\|'.` | bug |
+| Behaviour | a player's typed text reached the screen as typed unless he held `finalchat.chat.color`: an `&` stayed text, since EverNifeCore 2.0.4 rendered only `§` codes (`FancyText.java:271`) | the EverNifeCore 3.x text renderer reads every `&` of a chat line as a colour code (`FancySegment.java:259`, `FCColorUtil.colorfy`), so any player's `&c` colours his public line and his `/ftell` or `/reply` body; `finalchat.chat.color` only decides whether FinalChat translates the codes itself first | EverNifeCore 3.x text rendering |
+| Behaviour | `/ftell <player>` tab completion offered only the players the sender could see (EverNifeCore 2.0.4 `ArgParserPlayer.java:34-38`) | it offers every online player, vanished ones included (EverNifeCore 3.x `ArgParserFPlayer`); a message to a player the sender cannot see is still answered as "not online" | EverNifeCore 3.x argument parser |
 | Behaviour | a mention with the receiver's name three or more times cut the rest of the message | the whole message is kept | bug |
 | Behaviour | with an Essentials lacking `ESAPIUtil`, FinalChat's own ignore list was never loaded | the own list (the `chatignores` section) answers; Essentials answers only while it is enabled and carries `ESAPIUtil` | bug |
 | Behaviour | public-chat filtering read FinalChat's list (or Essentials') directly | it asks the EverNifeCore ignore registry for `IgnoreKind.CHAT`; FinalChat registers itself as that provider on enable and removes itself on disable, so another plugin asking the core gets the same answer, and a plugin that claims `CHAT` after FinalChat answers instead of it (the core logs the replacement). The core's asynchronous question (`isIgnoringAsync`) loads an offline player's list from storage; the synchronous one, which chat uses, answers from memory only | ignores are shared through the core |
@@ -65,6 +71,7 @@ Anything not listed is unchanged. "Before" is read on the 1.0.8 sources (commit 
 | Config | an unreadable `config.yml` logged `Failed to load YML file at [<path>]` with a stack trace and was copied to `config.yml.corrupted` (EverNifeCore 2.0.4 `Config.java:58-79`) | the core copies it to `config.yml.bak`, without a log line, and FinalChat runs on the defaults, which are written back to `config.yml` | EverNifeCore 3.x config |
 | Log | `[ECListener] Registering Listener [br.com.finalcraft.finalchat.listener.FancyChatListener]` on enable (`FinalChat.java:45`) | `[ECListener] Registering Listener [br.com.finalcraft.finalchat.minecraft.listener.FancyChatListener]` | the listener moved to the Bukkit module |
 | Public API | none (`Settings.*` and `TellTag.*` were read key by key from `ConfigManager.getMainConfig()`) | `config.FinalChatSettings`: public no-arg constructor, static `get()` and `load(Config)`, `getGeneral()`/`setGeneral(General)`, `getTellTag()`/`setTellTag(TellTagFormat)`; nested `FinalChatSettings.General` (`get/setGlobalChannelName`, `get/setDefaultChannelName`) and `FinalChatSettings.TellTagFormat` (`get/setSenderFormat`, `get/setReceiverFormat`, `get/setHoverMessages`, `get/setSuggestCommand`), each with a public no-arg constructor, `equals`, `hashCode` and `toString`. `FancyChannelController.globalChannelName`/`defaultChannelName` and `TellTag` keep their members and read the bean | settings bean |
+| Descriptor | `plugin.yml` without a `description` | `description: Channel-based chat with configurable clickable tags (Bukkit module)` | the Bukkit and Hytale descriptors name their module |
 | Main class | `br.com.finalcraft.finalchat.FinalChat` (`extends JavaPlugin`) | `br.com.finalcraft.finalchat.minecraft.FinalChatBukkitPlugin`; Hytale `br.com.finalcraft.finalchat.hytale.FinalChatHytalePlugin`, plugin id `EverNife:FinalChat` (`manifest.json` `Group`/`Name`) | platform entry points; the shared bootstrap is `common.FinalChat` |
 | Maven coordinate | `br.com.finalcraft:FinalChat:1.0.8` (the whole plugin, Bukkit listener and main class included) | `br.com.finalcraft:finalchat-common:2.0.1` (the `common` module only, with `-sources` and `-javadoc`), published to the local Maven repository only; the 1.0.8 build also uploaded to `maven.petrus.dev/public` (`build.gradle` `publishing`, `PetrusRepo`) | siblings compile against the platform-neutral API; plugins publish only locally |
 | Event | `FinalChatSendChannelMessageEvent extends org.bukkit.event.Event implements Cancellable`, `super(true)`, always fired with `callEvent` | `extends ECEvent implements IECEvent, ECCancellable` (`common.api`), posted on the EverNifeCore event bus only when someone listens; async follows the posting thread | every event goes through the bus |
@@ -103,8 +110,8 @@ Anything not listed is unchanged. "Before" is read on the 1.0.8 sources (commit 
 | Public API | command methods `CMDTell.tell/reply`, `CMDChannelLock.lockChannel`, `CMDInChannel.inChannel`, `CoreCommand.spy` take `Player`; `CMDMuteAll.mute`, `CoreCommand.reload` take `CommandSender` | `FPlayer` / `FCommandSender`; `CoreCommand.spy` no longer takes `MultiArgumentos` | 3.x command engine |
 | Public API | `FancyChatListener` (`listener`), with `onJoin(ECFullyLoggedInEvent)` and `onQuit(PlayerQuitEvent)` | `minecraft.listener.FancyChatListener`, `onChat` only; join and quit are handled on the event bus by the shared bootstrap | join and quit are platform-neutral |
 
-Unchanged: the permission nodes (`finalchat.command.reload`, `finalchat.command.muteall`,
-`finalchat.command.spy`, `finalchat.chat.color`, `finalchat.chat.mute.bypass`) and the per-channel
+Unchanged: the permission node names (`finalchat.command.reload`, `finalchat.command.muteall`,
+`finalchat.command.spy`, `finalchat.chat.color` - its effect is in the table above -, `finalchat.chat.mute.bypass`) and the per-channel
 `ChannelFormats.<name>.permission`; the commands `/finalchat` (`/chat`) with `spy [ON|OFF] [color]` and
 `reload`, `/channellock` (`/ch`, `/channel`, `/lock`), `/muteall`, `/reply` (`/responder`, `/r`) and
 the per-channel `/<name>` and `/<alias>`; a word starting with `-`, a `--x` and a bare `--` are text in every

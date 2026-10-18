@@ -80,11 +80,14 @@ changes are listed in [CONTRACT-CHANGES.md](CONTRACT-CHANGES.md).
 - **`config.yml` gains a `DebugMode.enabled: false` block**, seeded by EverNifeCore on every enable.
 - **Disabling FinalChat unregisters its commands, listeners and parsers**, a server stop included,
   with one console warning per command label and alias and one line per player-data section.
+- **Colour codes in chat:** EverNifeCore 3.x reads every `&` in a chat line as a colour code, so
+  `finalchat.chat.color` no longer keeps players from colouring their chat and private messages.
+- **`/ftell` tab completion suggests every online player**, vanished ones included.
 
 ### Fixed
 
-- **`TagFormats.<tag>.placeholderCondition` works.** It never matched before, so a tag with a
-  condition may now be left out of lines where it used to show.
+- **`TagFormats.<tag>.placeholderCondition` works.** A tag with a condition was never shown and
+  every chat line logged a parse error; the tag now shows when its two placeholders match.
 - **A mention repeating the receiver's name three or more times keeps the whole message.**
 - **FinalChat's own ignore list is loaded on a server whose Essentials has no ignore API.**
 - **`config.yml` defaults are seeded only where a key is missing.** The version gate re-wrote every
