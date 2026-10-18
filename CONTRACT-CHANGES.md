@@ -1,6 +1,32 @@
 # FinalChat - contract changes, 1.0.8 -> 2.0.1
 
-Status: pending review (the owner replaces it with "approved <date>"). Anything not listed is unchanged.
+## For server owners
+
+- Delete the `lang_*.yml` files under `plugins/FinalChat/localization/` after updating so they are generated
+  again: message placeholders and one message name changed. If you had customized a text, write it again in
+  the new file.
+- New command `/chat ignore [player]`: hides a player's chat lines and private messages from you, or lists who
+  you ignore. Nobody but an op can use it until you grant `finalchat.command.ignore` - give it to the default
+  group if players should have it. With Essentials' ignore list in use, it points players to `/ignore` instead.
+- A player who ignores someone no longer receives that person's `/ftell` or `/reply`; the sender is told so.
+- `DataStore.yml` and `CustomTags.yml` are no longer read - you can delete them. Ignore lists start empty.
+- The private-message alias `/whispper` is now `/whisper`.
+- The MassiveCore Factions tokens (`{faction-name}`, `{faction-kdr}`...) are no longer filled in; remove them
+  from your `TagFormats` if you still have them.
+- `config.yml` is written again on every start and every `/chat reload`: your values and extra keys stay, but
+  the comments over `Settings` and `TellTag` are the plugin's, the old `ConfigVersion` key does nothing, and a
+  `DebugMode` block appears. A broken `config.yml` is saved as `config.yml.bak` and the defaults are used.
+- `/chat reload` keeps every player in the channel he locked, unless that channel was removed from
+  `config.yml` (before, everyone went back to Global).
+- `/chat reload` also answers from the console. Console messages are in English.
+- Plugins built against FinalChat 1.0.8 must be updated to a version built for this one.
+- The existing permission nodes, the other commands, the channel and tag settings and the chat tokens did
+  not change.
+
+## Technical changes
+
+Anything not listed is unchanged. "Before" is read on the 1.0.8 sources (commit `f9b4ed2`, paths under
+`src/main/java/br/com/finalcraft/finalchat/`); "after" on this version's code.
 
 | Surface | Before | After | Why |
 |---|---|---|---|
@@ -39,8 +65,8 @@ Status: pending review (the owner replaces it with "approved <date>"). Anything 
 | Config | an unreadable `config.yml` logged `Failed to load YML file at [<path>]` with a stack trace and was copied to `config.yml.corrupted` (EverNifeCore 2.0.4 `Config.java:58-79`) | the core copies it to `config.yml.bak`, without a log line, and FinalChat runs on the defaults, which are written back to `config.yml` | EverNifeCore 3.x config |
 | Log | `[ECListener] Registering Listener [br.com.finalcraft.finalchat.listener.FancyChatListener]` on enable (`FinalChat.java:45`) | `[ECListener] Registering Listener [br.com.finalcraft.finalchat.minecraft.listener.FancyChatListener]` | the listener moved to the Bukkit module |
 | Public API | none (`Settings.*` and `TellTag.*` were read key by key from `ConfigManager.getMainConfig()`) | `config.FinalChatSettings`: public no-arg constructor, static `get()` and `load(Config)`, `getGeneral()`/`setGeneral(General)`, `getTellTag()`/`setTellTag(TellTagFormat)`; nested `FinalChatSettings.General` (`get/setGlobalChannelName`, `get/setDefaultChannelName`) and `FinalChatSettings.TellTagFormat` (`get/setSenderFormat`, `get/setReceiverFormat`, `get/setHoverMessages`, `get/setSuggestCommand`), each with a public no-arg constructor, `equals`, `hashCode` and `toString`. `FancyChannelController.globalChannelName`/`defaultChannelName` and `TellTag` keep their members and read the bean | settings bean |
-| Main class | `br.com.finalcraft.finalchat.FinalChat` (`extends JavaPlugin`) | `br.com.finalcraft.finalchat.minecraft.FinalChatBukkitPlugin`; Hytale `br.com.finalcraft.finalchat.hytale.FinalChatHytalePlugin` | platform entry points; the shared bootstrap is `common.FinalChat` |
-| Maven coordinate | `br.com.finalcraft:FinalChat:1.0.8` (the whole plugin, Bukkit listener and main class included) | `br.com.finalcraft:finalchat-common:2.0.1` (the `common` module only, with `-sources` and `-javadoc`) | siblings compile against the platform-neutral API |
+| Main class | `br.com.finalcraft.finalchat.FinalChat` (`extends JavaPlugin`) | `br.com.finalcraft.finalchat.minecraft.FinalChatBukkitPlugin`; Hytale `br.com.finalcraft.finalchat.hytale.FinalChatHytalePlugin`, plugin id `EverNife:FinalChat` (`manifest.json` `Group`/`Name`) | platform entry points; the shared bootstrap is `common.FinalChat` |
+| Maven coordinate | `br.com.finalcraft:FinalChat:1.0.8` (the whole plugin, Bukkit listener and main class included) | `br.com.finalcraft:finalchat-common:2.0.1` (the `common` module only, with `-sources` and `-javadoc`), published to the local Maven repository only; the 1.0.8 build also uploaded to `maven.petrus.dev/public` (`build.gradle` `publishing`, `PetrusRepo`) | siblings compile against the platform-neutral API; plugins publish only locally |
 | Event | `FinalChatSendChannelMessageEvent extends org.bukkit.event.Event implements Cancellable`, `super(true)`, always fired with `callEvent` | `extends ECEvent implements IECEvent, ECCancellable` (`common.api`), posted on the EverNifeCore event bus only when someone listens; async follows the posting thread | every event goes through the bus |
 | Event | `FinalChatSendChannelMessageEvent(CommandSender, FancyChannel, String)`, `getSender()` -> `CommandSender`, `getHandlers()`, `getHandlerList()` -> `HandlerList` | `(FCommandSender, FancyChannel, String)`, `getSender()` -> `FCommandSender`; no `getHandlers()`; `getHandlerList()` -> `Object` | platform-neutral sender |
 | Public API | packages `br.com.finalcraft.finalchat.*` | `br.com.finalcraft.finalchat.common.*` (everything below unless noted) and `.minecraft.*` | module split |
