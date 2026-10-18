@@ -37,8 +37,7 @@ public class FinalChatBukkitPlugin extends ECBukkitPlugin implements FinalChat {
     }
 
     @Override
-    public void onECPluginShutdownPre() {
+    public void onECPluginShutdownPost() {
         EssentialsIgnoreIntegration.uninstall();
-        FinalChat.super.onECPluginShutdownPre();
     }
 }
