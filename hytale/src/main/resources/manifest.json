@@ -1,5 +1,5 @@
 {
-  "Group": "br.com.finalcraft",
+  "Group": "EverNife",
   "Name": "FinalChat",
   "Version": "${version}",
   "Description": "Channel-based chat with configurable clickable tags (Hytale module)",
@@ -12,9 +12,6 @@
   "Dependencies": {
     "Hytale:EntityModule": "*",
     "EverNife:EverNifeCore": "*"
-  },
-  "OptionalDependencies": {
-    "HelpChat:PlaceholderAPI": "*"
   },
   "DisabledByDefault": false,
   "Main": "br.com.finalcraft.finalchat.hytale.FinalChatHytalePlugin",
