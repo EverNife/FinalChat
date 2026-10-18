@@ -31,9 +31,10 @@ public class FinalChatApi {
         return playerData == null ? null : playerData.getLockChannel();
     }
 
+    /** Shows {@code message} to every member as written: {@code §} codes colour it, an {@code &} stays text. */
     public static void sendMessage(String message, FancyChannel fancyChannel) {
         for (FPlayer player : fancyChannel.getPlayersOnThisChannel()) {
-            player.sendMessage(message);
+            player.sendRawMessage(message);
         }
     }
 
