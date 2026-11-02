@@ -4,7 +4,7 @@ import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
 import br.com.finalcraft.evernifecore.listeners.base.ECListener;
 import br.com.finalcraft.evernifecore.minecraft.api.MinecraftFPlayer;
 import br.com.finalcraft.evernifecore.playerdata.PlayerController;
-import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
+import br.com.finalcraft.evernifecore.time.ECScheduler;
 import br.com.finalcraft.finalchat.common.config.data.FancyPlayerData;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannelController;
@@ -41,7 +41,7 @@ public class FancyChatListener implements ECListener {
 		if (event.isAsynchronous()) {
 			PublicMessage.sendPublicMessage(fPlayer, fancyChannel, message);
 		} else {
-			FCScheduler.runAsync(() -> PublicMessage.sendPublicMessage(fPlayer, fancyChannel, message));
+			ECScheduler.runAsync(() -> PublicMessage.sendPublicMessage(fPlayer, fancyChannel, message));
 		}
 	}
 

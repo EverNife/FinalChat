@@ -3,7 +3,7 @@ package br.com.finalcraft.finalchat.minecraft.platform;
 import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
 import br.com.finalcraft.evernifecore.minecraft.sound.FCSound;
 import br.com.finalcraft.evernifecore.minecraft.version.MCVersion;
-import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
+import br.com.finalcraft.evernifecore.time.ECScheduler;
 import br.com.finalcraft.evernifecore.util.FCColorUtil;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
 import br.com.finalcraft.finalchat.common.platform.ChatPlatformBridge;
@@ -48,6 +48,6 @@ public class BukkitChatPlatformBridge extends ChatPlatformBridge {
         }
         ChannelCommandChatEvent event = new ChannelCommandChatEvent(bukkitPlayer, message, new HashSet<>(Bukkit.getOnlinePlayers()), channel);
         //Fired off the main thread: Bukkit refuses an asynchronous chat event called from it.
-        FCScheduler.runAsync(() -> Bukkit.getPluginManager().callEvent(event));
+        ECScheduler.runAsync(() -> Bukkit.getPluginManager().callEvent(event));
     }
 }

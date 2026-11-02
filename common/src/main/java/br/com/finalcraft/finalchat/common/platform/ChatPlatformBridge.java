@@ -1,7 +1,7 @@
 package br.com.finalcraft.finalchat.common.platform;
 
 import br.com.finalcraft.evernifecore.api.common.player.FPlayer;
-import br.com.finalcraft.evernifecore.scheduler.FCScheduler;
+import br.com.finalcraft.evernifecore.time.ECScheduler;
 import br.com.finalcraft.finalchat.common.config.fancychat.FancyChannel;
 import br.com.finalcraft.finalchat.common.util.messages.PublicMessage;
 
@@ -50,6 +50,6 @@ public class ChatPlatformBridge {
      * without one it is delivered straight away, off the calling thread.
      */
     public void sendChannelCommandMessage(FPlayer player, FancyChannel channel, String message) {
-        FCScheduler.runAsync(() -> PublicMessage.sendPublicMessage(player, channel, message));
+        ECScheduler.runAsync(() -> PublicMessage.sendPublicMessage(player, channel, message));
     }
 }
