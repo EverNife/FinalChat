@@ -66,7 +66,7 @@ public interface FinalChat extends IECPluginBootstrap {
                 .build());
 
         //Private messages ride on CHAT through the core's kind hierarchy, so one provider covers both.
-        EverNifeCore.getProviders().getIgnores().setProvider(IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
+        EverNifeCore.getProviders().getIgnores().setProvider(pd, IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
 
         getLog().info("Registering commands...");
         CommandRegisterer.registerCommands(pd, true);
@@ -116,7 +116,6 @@ public interface FinalChat extends IECPluginBootstrap {
 
     @Override
     default void onECPluginShutdown() {
-        EverNifeCore.getProviders().getIgnores().removeProvider(IgnoreKind.CHAT, IgnoreUtil.CHAT_PROVIDER);
         DefaultParser.shutdown();
         ChatPlatformBridge.use(null);
     }
