@@ -4,14 +4,6 @@ plugins {
 
 // Toolchain / dual-target (modern syntax -> Java 8 bytecode) is configured in the root build.
 
-repositories {
-    // EssentialsX is an internal fork with no public coordinate; it is the only real provider of
-    // the per-player ignore list. The jar is kept in libs/ on disk and is not tracked by git.
-    flatDir {
-        dirs rootProject.file('libs')
-    }
-}
-
 dependencies {
     implementation project(':common')
 
@@ -19,12 +11,11 @@ dependencies {
     // shaded fat jar that already carries the common API, so no separate evernifecore-common here.
     compileOnly 'br.com.finalcraft:evernifecore-minecraft:3.0.1'
     compileOnly 'org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT'
-
-    compileOnly name: "EssentialsX-2.15.0.evernife.v1b"
 }
 
 shadowJar {
-    archiveBaseName.set('FinalChat')
+    // The file says which game it is for; the classifier stays empty, so a Maven coordinate does not change.
+    archiveFileName.set("FinalChat-${project.version}-Minecraft.jar")
     archiveClassifier.set('')
     // Bundle only our own ':common' module. EverNifeCore stays external (compileOnly).
 }

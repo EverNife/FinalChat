@@ -4,17 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Changed
-
-- Nothing for server owners; compiles against the current EverNifeCore.
-
-## [2.0.1] - 2026-09-24
+## [2.0.1] - 2026-12-09
 
 Rebuilt on EverNifeCore 3.x: channels, tags, the message pipeline, private messages and every command
-live in a platform-neutral `common` module; the Bukkit plugin adds the public-chat listener and the
-Essentials ignore hook, and a Hytale plugin runs private messages and channel commands.
+live in a platform-neutral `common` module; the Bukkit plugin adds the public-chat listener,
+and a Hytale plugin runs private messages and channel commands.
+
+Needs [EverNifeCore](https://github.com/EverNife/EverNifeCore/releases) 3.x (`3.0.1-alpha.72` or newer); it does not
+run on EverNifeCore 2.x.
 
 ### Added
 
@@ -22,8 +19,7 @@ Essentials ignore hook, and a Hytale plugin runs private messages and channel co
   player, lists who you ignore. It needs `finalchat.command.ignore`, which no one but an op holds
   until you grant it - give it to the default group so ordinary players can use it. The list is kept
   per player, by uuid, in the `chatignores` player-data section, loaded when the player logs in or
-  when FinalChat enables while he is online. While Essentials' ignore list is in use the command
-  changes nothing and points to `/ignore`.
+  when FinalChat enables while he is online.
 - **Private messages respect ignores:** `/ftell` and `/reply` to a player who ignores you are refused
   with a message.
 - **FinalChat answers the EverNifeCore ignore registry** for chat (and, through it, private
@@ -33,6 +29,8 @@ Essentials ignore hook, and a Hytale plugin runs private messages and channel co
 
 ### Changed
 
+- **The Bukkit jar is called `FinalChat-<version>-Minecraft.jar`**, next to `FinalChat-<version>-Hytale.jar`. Delete the
+  old jar from `plugins/` when you update.
 - **The public API takes `FPlayer` and `FCommandSender`** instead of Bukkit's `Player` and
   `CommandSender`, under `br.com.finalcraft.finalchat.common.*`, published as
   `br.com.finalcraft:finalchat-common` with sources and javadoc to the local Maven repository only
@@ -63,8 +61,6 @@ Essentials ignore hook, and a Hytale plugin runs private messages and channel co
   `ChannelManager.playerLeaved` is `playerLeft`, and the `/reply` message key
   `YOU_DO_NOT_HAVE_ANYONE_TO_ASNWER` is `YOU_DO_NOT_HAVE_ANYONE_TO_ANSWER` - delete the
   `lang_XX.yml` files so they are generated again with the new key.
-- **A failing Essentials ignore call drops Essentials' list until the next reload** with one warning,
-  and FinalChat's own list answers, instead of a stack trace on every chat line.
 - **`/chat reload` answers the console too, and plays no sound.**
 - **A command that throws answers the sender with a message** and logs the cause, instead of the
   server's generic error.
@@ -94,12 +90,13 @@ Essentials ignore hook, and a Hytale plugin runs private messages and channel co
 - **`TagFormats.<tag>.placeholderCondition` works.** A tag with a condition was never shown and
   every chat line logged a parse error; the tag now shows when its two placeholders match.
 - **A mention repeating the receiver's name three or more times keeps the whole message.**
-- **FinalChat's own ignore list is loaded on a server whose Essentials has no ignore API.**
 - **`config.yml` defaults are seeded only where a key is missing.** The version gate re-wrote every
   default on each boot.
 - **The private-message alias `/whisper` is spelled right** (it was `/whispper`).
 
 ### Removed
 
+- **The Essentials ignore hook.** FinalChat only reads its own list now: a player ignored with Essentials' `/ignore` is
+  heard again in the chat until `/chat ignore <player>` adds them there.
 - **The CustomTag code (`CustomTag`, `CustomTagUtil`, `CustomTags.yml`).** Nothing ever initialized
   it; per-player tags are the FinalTags plugin's job.
