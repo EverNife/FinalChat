@@ -2,45 +2,53 @@
 title: FinalChat - Solução de problemas
 nav: Solução de problemas
 summary: Ache o que está acontecendo, e como resolver.
-keywords: [erro, não funciona, chat não funciona, EZPlaceholderHook, NoClassDefFoundError, mensagem não sai, qualquer um muta, perguntas]
+keywords: [erro, não funciona, chat não funciona, FancyTag, globalChannelName, canal não encontrado, mutado, ignorar, essentials, config.yml.bak, perguntas]
 related: [installation, commands, config]
 ---
-## Nenhuma mensagem sai, e o console mostra EZPlaceholderHook
+## O FinalChat não inicia
 
-Falta o PlaceholderAPI, ou ele é novo demais. Coloque a versão 2.10.3 ou mais velha em `plugins/` e reinicie.
+Falta o EverNifeCore, ou ele é a versão 2. Coloque o [EverNifeCore 3](wiki:installation#instalar) em `plugins/` e reinicie.
 
-## Qualquer jogador consegue mutar os outros
+## "Channel [...] lists a FancyTag named [...] that does not exist."
 
-A permissão do `/mute` funciona ao contrário nesta versão. [Feche o comando](wiki:installation#feche-o-comando-de-mutar).
+O `tag-builder` de um canal tem um nome que não está em `TagFormats`. Confira a grafia, e tire os espaços depois das vírgulas. Depois rode `/chat reload`.
 
-## O /mute não faz nada para a equipe
+## "Settings.globalChannelName / Settings.defaultChannelName point to a channel that has no ChannelFormats block"
 
-É a mesma causa. Quem tem `fancychat.command.mute`, e todo operador tem, fica sem resposta. Ponha em `false` para a equipe.
+O nome em `Settings` não é o nome de um canal. Escreva o nome de um dos seus `ChannelFormats`, como `Global`, e rode `/chat reload`.
 
-## "Jogador ... não encontrado."
+## "config.yml could not be read (broken YAML)"
 
-Com o `/mute`, o jogador nunca entrou, ou está online pela primeira vez. Funciona depois que ele sai e entra de novo. Com o `/tell`, o jogador não está online.
+O FinalChat iniciou com as configurações padrão. O console diz onde está a cópia do seu arquivo, em geral `config.yml.bak`. Corrija o YAML nela, copie por cima do `config.yml` e rode `/chat reload`.
 
-## Uma mensagem com aspas não aparece
+## "Canal ... não encontrado!"
 
-Nesta versão, uma mensagem com `"` não é entregue. Peça aos jogadores que usem `'`.
+O nome está errado, ou o jogador não tem a permissão daquele canal.
 
-## "Não tem ninguem perto de você para receber essa mensagem..."
+## "Não tem ninguém perto de você para receber essa mensagem..."
 
 A mensagem foi para um canal com distância, e não havia ninguém perto. Use `/g` para falar com todos, ou aumente a `distance` do [canal](wiki:config#canais).
 
-## "I was building the channels and fount out that there is no ... FancyTag."
+## "Você está mutado!"
 
-O `tag-builder` de um canal tem um nome que não está em `TagFormats`. Confira como ele se escreve, e tire os espaços depois das vírgulas.
+O `/muteall` está ligado. Rode `/muteall off`, ou dê `finalchat.chat.mute.bypass` a quem deve falar mesmo assim.
 
 ## Um jogador não lê o canal da equipe
 
-A permissão foi dada com o jogador online. Ele tem de sair e entrar de novo.
+A permissão foi dada com o jogador online. Ele precisa entrar de novo, ou você roda `/chat reload`.
 
-## Clicar numa tag não faz nada
+## Um jogador que ignorei pelo Essentials voltou ao meu chat
 
-Esta versão mostra o texto no hover, mas não roda o `run-command` da tag.
+O FinalChat lê só a lista dele. Rode `/chat ignore <jogador>`.
 
-## O tempo na mensagem de mute parece errado
+## Os jogadores não conseguem usar o /chat ignore
 
-Ela mostra há quanto tempo o mute começou, e não quanto falta. O mute acaba na hora certa.
+Ninguém tem a permissão até você dar. Veja [como dar](wiki:installation#deixe-os-jogadores-ignorarem-outros).
+
+## Um canal ou tag que apaguei voltou
+
+Os canais e tags prontos voltam quando faltam. [Esconda o canal com uma permissão](wiki:config#os-canais-prontos) no lugar.
+
+## Clicar num nome roda /info
+
+É o `run-command` da tag `nickname`. Mude, ou deixe `''`. Veja [Tags](wiki:config#tags).

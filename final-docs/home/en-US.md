@@ -1,27 +1,30 @@
 ---
 title: FinalChat - Home
 nav: Home
-summary: Chat channels for the whole server or by distance, with tags you build and private messages.
+summary: Chat channels for the whole server or by distance, with tags you build, private messages and ignore lists.
 keywords: [finalchat, fancychat, evernifefancychat, chat, channels, start, what it does]
 related: [installation, commands, config]
 ---
 ## Start here
 
-1. [Install the plugin](wiki:installation). It needs an old version of PlaceholderAPI.
-2. Set the [permission of /mute](wiki:installation#close-the-mute-command) before you open the server.
-3. Talk to everybody: `/g Hello!`{copy}
+1. [Install EverNifeCore 3 and FinalChat](wiki:installation), and restart the server.
+2. Write in the chat. The line starts with `[G]`, the tag of the global channel.
+3. Talk only to who is near: `/l Is anybody here?`{copy}
 
 ## What do you want to do?
 
 | I want to... | Use |
 |---|---|
-| Talk only to who is near | [/g and /l](wiki:commands#g-and-l) |
+| Talk to everybody or only to who is near | [/g and /l](wiki:commands#channel-commands) |
 | Stay in one channel | [/channellock](wiki:commands#channellock) |
-| Send a private message | [/tell](wiki:commands#tell) |
-| Stop a player from talking | [/mute](wiki:commands#mute) |
+| Send a private message | [/ftell](wiki:commands#ftell) |
+| Stop hearing a player | [/chat ignore](wiki:commands#chat-ignore) |
+| Silence the whole chat | [/muteall](wiki:commands#muteall) |
+| Read the conversations of others | [/chat spy](wiki:commands#chat-spy) |
 | Create a channel for the staff | [Channels](wiki:config#channels) |
-| Change the colors and the prefix | [Tags](wiki:config#tags) |
-| Let VIPs write in color | [Permissions for the chat](wiki:commands#permissions-for-the-chat) |
+| Change the colours and the prefix | [Tags](wiki:config#tags) |
+| Come from version 1.0.2 | [Update from 1.0.2](wiki:installation#update-from-1-0-2) |
+| Run it on Hytale | [Hytale](wiki:hytale) |
 
 ## It did not work?
 

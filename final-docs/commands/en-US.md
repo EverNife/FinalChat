@@ -2,104 +2,129 @@
 title: FinalChat - Commands and permissions
 nav: Commands and permissions
 summary: Every command, its permission and an example to copy.
-keywords: [command list, permission node, fancychat.command, /g, /l, /ch, /tell, /msg, /r, /mute, /tempmute, /chat spy, reply, color]
+keywords: [command list, permission, finalchat.command, /g, /l, /ch, /ftell, /tell, /msg, /reply, /r, /chat ignore, /chat spy, /muteall, mute, colour codes]
 related: [config, installation]
 ---
-The answers of these commands are in Portuguese in every server.
+The commands of a channel, `/ftell`, `/reply`, `/channellock`, `/chat ignore` and `/chat spy` are for players only.
 
 | Command | What it does | Permission |
 |---|---|---|
-| [/g and /l](#g-and-l) | Talks in a channel | None |
-| [/channellock](#channellock) | Keeps you in a channel | The one of the channel, if it has one |
-| [/tell](#tell) | Sends a private message | None |
-| [/mute](#mute) | Stops a player from talking | Backwards: see [the command](#mute) |
-| [/chat](#chat) | Shows the help | None |
-| [/chat spy](#chat) | Shows the messages of others | `fancychat.command.spy`{copy} |
-| [/chat reload](#chat) | Reads the settings again | `fancychat.command.reload`{copy} |
+| [/g and /l](#channel-commands) | Talk in a channel | The one of the channel, if it has one |
+| [/channellock](#channellock) | Chooses your channel | The one of the channel, if it has one |
+| [/ftell](#ftell) | Sends a private message | None |
+| [/reply](#reply) | Answers a private message | None |
+| [/chat ignore](#chat-ignore) | Stops you from hearing a player | `finalchat.command.ignore`{copy} |
+| [/chat spy](#chat-spy) | Shows the conversations of others | `finalchat.command.spy`{copy} |
+| [/chat reload](#chat-reload) | Reads `config.yml` again | `finalchat.command.reload`{copy} |
+| [/muteall](#muteall) | Silences the whole chat | `finalchat.command.muteall`{copy} |
 
-## /g and /l
+## Channel commands
 
-Talks in a channel without leaving yours. `/g` is the global one, and `/l` is the local one, up to 150 blocks away.
+Talks in a channel without leaving yours. Each channel has two commands, its name and its `alias`: `/global` and `/g`, `/local` and `/l`.
 
 ```
-/l Is there anybody here?
+/l Is anybody here?
 ```
 
 **Usage:** `/g [message]`
 
-Without a message, you stay in that channel. Each channel of your `config.yml` has its own command, the `alias` of the [channel](wiki:config#channels). The full name is `/inchannel`, but only the shortcuts work.
+Without a message, the channel becomes yours, as with [/channellock](#channellock). A channel with a permission has its commands only for who has it. The `alias` and the distance come from the [channel](wiki:config#channels): `/l` reaches 150 blocks.
 
 ## /channellock
 
-Chooses the channel where your normal messages go. Aliases: `/ch`, `/channel`, `/lock`.
+Chooses the channel where your normal chat lines go. Aliases: `/ch`, `/channel`, `/lock`.
 
 ```
 /ch local
 ```
 
-**Usage:** `/channellock <channel>`
+**Usage:** `/channellock <Channel>`
 
-Write the name of the channel or its shortcut. Everybody starts in `Global`.
+Write the name of the channel or its `alias`. The answer is "Channel [Local] defined as your default.". A channel whose permission you do not have answers "Channel ... not found!".
 
-## /tell
+Everybody starts in `Global`. The choice is not saved: after a restart, everybody is in `Global` again. `/chat reload` keeps it, unless the channel left `config.yml`.
 
-Sends a private message to an online player. Aliases: `/msg`, `/t`, `/w`, `/r`, `/private`.
+## /ftell
 
-```
-/tell Steve Where are you?
-```
-
-**Usage:** `/tell [Player] <message>`
-
-After the first message, the name is optional: `/r On my way` goes to the last person you talked to. If the first word is the name of an online player, the message goes to that player.
-
-## /mute
-
-Stops a player from talking in the channels and in private messages. Aliases: `/tempmute`, `/chatmute`, `/silence`.
+Sends a private message to an online player. Aliases: `/tell`, `/whisper`, `/msg`, `/m`, `/t`, `/w`, `/private`.
 
 ```
-/mute Steve 30m
+/ftell Steve Where are you?
 ```
 
-**Usage:** `/mute <Player> <time>`
+**Usage:** `/ftell <Player> <msg>`
 
-| Time | It means |
-|---|---|
-| `30s`, `5m`, `3h` | Seconds, minutes, hours |
-| `1d`, `1w`, `1mo` | Days, weeks, months of 30 days |
+If Steve ignores you, the answer is "Steve is ignoring you." and the message does not go. On Bukkit, a player you cannot see, such as one in vanish, answers as offline.
 
-Any other letter, as in `1x`, mutes forever. There is no command to remove it: use `/mute Steve 1s`.
+If `/tell` or `/msg` answers in the format of another plugin, that plugin took the name. Use `/ftell`.
 
-> [!WARNING]
-> Who has the permission `fancychat.command.mute` **cannot** use this command, and who does not have it can. [Set it like this](wiki:installation#close-the-mute-command). The console cannot use it.
+## /reply
 
-## /chat
-
-Shows the help and has the commands of the staff. Aliases: `/fancychat`, `/fchat`.
+Answers the last player who talked to you in private, or whom you wrote to. Aliases: `/r`, `/responder`.
 
 ```
-/chat spy
+/r On my way
 ```
 
-**Usage:** `/chat <help|spy|reload|ignore|ignorelist>`
+**Usage:** `/reply <msg>`
 
-| Sub-command | What it does |
-|---|---|
-| `help` | Lists the commands |
-| `spy` | Turns on and off a copy of private messages, and of the channels with a distance |
-| `reload` | Reads `config.yml` again |
-| `ignore`, `ignorelist` | Not ready in this version: they only answer that |
+When nobody talked to you, or that player left, the answer is "You do not have anyone to answer right now!".
 
-After `reload`, everybody goes back to the `Global` channel.
+## /chat ignore
 
-## Permissions for the chat
+Stops you from hearing a player: their lines in the chat do not reach you, and their private messages are refused. Run it again to hear them again.
 
-Let a group write with color codes, such as `&a`:
+```
+/chat ignore Steve
+```
 
-| Permission | What it allows |
-|---|---|
-| `fancychat.chat.color`{copy} | Colors in the channels |
-| `fancychat.color`{copy} | Colors in private messages |
-| `fancychat.chat.spy`{copy} | Shows the `spy` line in the help. It does not allow the command |
+**Usage:** `/chat ignore [player]`
 
-`fancychat.chat.globalByppas` also exists, but has no use in this version.
+Without a player, it lists who you ignore. The player can be offline, if they joined the server before. The list is saved, and stays after a restart.
+
+Nobody can use it until you [give the permission](wiki:installation#let-the-players-ignore-others). FinalChat reads only its own list: who was ignored with the `/ignore` of Essentials is heard again.
+
+## /chat spy
+
+Shows you a copy of the private messages, and of the lines in channels with a distance, that did not reach you.
+
+```
+/chat spy on &c
+```
+
+**Usage:** `/chat spy [ON|OFF] [color]`
+
+| Argument | What it is | Default |
+|---|---|---|
+| `ON`, `OFF` | Turns it on and off. Without it, shows if it is on | - |
+| `color` | The colour of the copies, as `&c` | `&7`, gray |
+
+The mouse over a copy shows who heard it. A channel with no distance, such as `Global`, is not copied: you already read it. The spy turns off when you leave the server.
+
+## /chat reload
+
+Reads `config.yml` again and makes the commands of the channels again. The console can use it too.
+
+```
+/chat reload
+```
+
+The answer is "The plugin [FinalChat] has been reloaded!". `/chat` alone shows the help. The full name is `/finalchat`.
+
+## /muteall
+
+Silences the whole chat: who does not have `finalchat.chat.mute.bypass`{copy} cannot talk in the channels or send private messages.
+
+```
+/muteall on
+```
+
+**Usage:** `/muteall <On|Off>`
+
+Those players see "You are muted!" when they try. Give the bypass to the staff, so they can still talk. `/muteall off` ends it, and so does a restart. The console can use it.
+
+There is no command to mute only one player.
+
+## Colour codes
+
+Every player can write colour codes, such as `&a`, in the chat and in private messages. No permission turns this off: `finalchat.chat.color` does not limit it.

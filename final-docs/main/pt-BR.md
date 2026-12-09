@@ -1,22 +1,26 @@
 ---
-summary: "Chat gratuito com canais: global, local por distância e os seus, com tags, texto no hover e mensagem privada."
+summary: "Chat com canais: global, local por distância e os seus, com tags clicáveis, mensagem privada e lista de ignorados."
 ---
-O FinalChat divide o chat do seu servidor em canais. O jogador fala com todos com `/g` e com quem está perto com `/l`, e você cria quantos canais quiser. Gratuito, para Bukkit e Spigot.
+O FinalChat divide o chat do seu servidor em canais. O jogador fala com todos com `/g` e com quem está perto com `/l`, e você cria quantos canais quiser. Para Bukkit, Spigot e Paper, e para Hytale.
 
 ## Canais com as suas regras
 
-Cada canal tem um atalho, uma distância e, se você quiser, uma permissão. Um canal da equipe ou de VIP ocupa cinco linhas do arquivo. Veja [Canais](wiki:config#canais).
+Cada canal tem um comando, uma distância e, se você quiser, uma permissão. Um canal da equipe ou de VIP ocupa cinco linhas do arquivo. Veja [Canais](wiki:config#canais).
 
 ## Cada linha do seu jeito
 
-A linha é montada com tags: o canal, o prefixo, o nome, a mensagem. Cada tag tem a cor dela e um texto que aparece quando o mouse está em cima. Com o PlaceholderAPI, qualquer placeholder entra.
+A linha é montada com tags: o canal, o prefixo, o nome, a mensagem. Cada tag tem a sua cor, um texto que aparece com o mouse em cima e um comando que roda com um clique. Com o PlaceholderAPI, qualquer placeholder entra.
 
-## Mensagens privadas
+## Mensagem privada e lista de ignorados
 
-`/tell` começa uma conversa, e `/r` responde sem o nome. A equipe pode acompanhar as mensagens locais e privadas com `/chat spy`.
+O `/ftell` manda uma mensagem privada, e o `/reply` responde sem digitar o nome. Com o `/chat ignore`, o jogador deixa de ouvir alguém no chat e no privado.
+
+## Ferramentas da equipe
+
+O `/chat spy` mostra as mensagens privadas e o chat local dos outros. O `/muteall` silencia o chat inteiro de uma vez.
 
 ## Antes de instalar
 
-A versão publicada, 1.0.2, é de 2019, e o arquivo dela se chama `EverNifeFancyChat`. As mensagens aos jogadores são em português. Leia antes a [Instalação](wiki:installation): o comando de mutar pede cuidado.
+O FinalChat precisa do EverNifeCore 3. Veja a [Instalação](wiki:installation), e o [Hytale](wiki:hytale) para o que funciona lá.
 
-Todos os comandos, permissões e opções estão na [documentação](wiki:home).
+Todos os comandos, permissões e configurações estão na [documentação](wiki:home).

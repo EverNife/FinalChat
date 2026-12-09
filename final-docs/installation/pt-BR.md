@@ -1,46 +1,69 @@
 ---
 title: FinalChat - Instalação
 nav: Instalação
-summary: Coloque dois jars no servidor, acerte uma permissão e reinicie.
-keywords: [instalar, baixar, requisitos, placeholderapi, factions, evernifefancychat, permissão de mute, dependência, jar]
-related: [commands, config, troubleshooting]
+summary: Coloque dois jars no servidor e reinicie. Vindo da 1.0.2, traga também o seu config.yml.
+keywords: [instalar, baixar, requisitos, evernifecore, placeholderapi, evernifefancychat, atualizar, 1.0.2, dependência, jar]
+related: [commands, config, hytale, troubleshooting]
 ---
 ## Instalar
 
-1. Coloque o PlaceholderAPI em `plugins/`, na versão **2.10.3 ou mais velha**. Sem ele nenhuma mensagem é enviada, e os mais novos não têm o que esta versão usa.
-2. Coloque o `EverNifeFancyChat-1.0.2.jar` em `plugins/`.
+1. Coloque o [EverNifeCore 3](https://github.com/EverNife/EverNifeCore/releases/tag/v3.0.1-alpha.72) em `plugins/`.
+2. Coloque o `FinalChat-2.0.1-Minecraft.jar` em `plugins/`. Ele está na [página de releases](https://github.com/EverNife/FinalChat/releases).
 3. Reinicie o servidor.
 
-Esta versão é de 2019. Teste num servidor de teste da sua versão do Minecraft antes de usar para valer. Precisa de Java 8 ou mais novo, e não precisa do EverNifeCore.
-
-## Feche o comando de mutar
+Ele roda no Bukkit, no Spigot e nos servidores feitos a partir deles, como o Paper, com Java 8 ou mais novo. Para o Hytale, veja [Hytale](wiki:hytale).
 
 > [!WARNING]
-> Nesta versão a permissão do `/mute` funciona ao contrário. Quem **não** a tem pode mutar qualquer um.
+> O FinalChat não inicia sem o EverNifeCore, e o EverNifeCore 2 não funciona com esta versão. Use uma que comece com 3.
 
-Antes de abrir o servidor, no seu plugin de permissões:
+## Deixe os jogadores ignorarem outros
 
-1. Dê `fancychat.command.mute`{copy} ao grupo de todos os jogadores. Isso bloqueia o comando para eles.
-2. Ponha a mesma permissão em `false` no grupo da equipe que deve mutar. Um operador também precisa disso.
-
-Com o LuckPerms, para grupos chamados `default` e `staff`:
+O `/chat ignore` precisa de uma permissão que você dá. Dê ao grupo de todos os jogadores. Com o LuckPerms:
 
 ```
-/lp group default permission set fancychat.command.mute true
-/lp group staff permission set fancychat.command.mute false
+/lp group default permission set finalchat.command.ignore true
 ```
 
-A equipe vai ver "Você não tem permissão..." e o mute funciona mesmo assim.
+## PlaceholderAPI, se você quiser
 
-## Plugin opcional
+Com o PlaceholderAPI, os placeholders dele funcionam nas [tags](wiki:config#placeholders), como o prefixo do cargo. Sem ele, o FinalChat funciona igual, e esses placeholders ficam como texto.
 
-Com o Factions que usa o MassiveCore, o nome da facção pode ir no chat. Veja [Placeholders](wiki:config#placeholders).
+## Atualizar a partir da 1.0.2
+
+A versão 1.0.2 se chamava EverNifeFancyChat. O nome do plugin mudou, e a pasta dele também.
+
+1. Desligue o servidor.
+2. Apague o `EverNifeFancyChat-1.0.2.jar` de `plugins/`.
+3. Coloque o EverNifeCore 3 e o `FinalChat-2.0.1-Minecraft.jar` em `plugins/`.
+4. Crie a pasta `plugins/FinalChat/` e copie para ela o `config.yml` de `plugins/EverNifeFancyChat/`.
+5. Ligue o servidor.
+
+Os seus canais, tags e o formato da mensagem privada são lidos como eram. Depois leia [o que muda](#o-que-muda-depois-da-atualizacao).
+
+## O que muda depois da atualização
+
+- O `DataStore.yml` não é lido. Os mutes dele se perdem, e o `/mute` não existe mais: o [/muteall](wiki:commands#muteall) silencia o chat inteiro.
+- O `{faction-name}` e os outros `{faction-...}` ficam como texto. Tire o `factions-prefix` do `tag-builder` dos seus canais.
+- As mensagens vêm no idioma do EverNifeCore, inglês se você não mudou. Para português, rode `/eclocale set FinalChat PT_BR`{copy}.
+- Quando tudo funcionar, você pode apagar `plugins/EverNifeFancyChat/`. O FinalChat não lê essa pasta.
+
+As permissões começam com `finalchat.`:
+
+| 1.0.2 | 2.0.1 |
+|---|---|
+| `fancychat.command.reload` | `finalchat.command.reload` |
+| `fancychat.command.spy` | `finalchat.command.spy` |
+| `fancychat.chat.globalByppas` | `finalchat.chat.mute.bypass` |
+| `fancychat.command.mute` | Nenhuma: o comando não existe mais |
+| `fancychat.chat.color` | Nenhuma: veja os [códigos de cor](wiki:commands#codigos-de-cor) |
 
 ## Os arquivos que ele cria
 
-Eles ficam em `plugins/EverNifeFancyChat/`.
+Ficam em `plugins/FinalChat/`.
 
 | Arquivo | O que é |
 |---|---|
-| `config.yml` | Os [canais e as tags](wiki:config) |
-| `DataStore.yml` | Quem está mutado, e até quando |
+| `config.yml` | Os [canais e tags](wiki:config) |
+| `localization/` | As mensagens, em inglês e em português do Brasil |
+
+As listas de ignorados são salvas pelo EverNifeCore, junto com os dados de cada jogador. Para mudar o idioma, veja [Idiomas](wiki:evernifecore/language). O comando é `/eclocale`, e a permissão dele é `evernifecore.command.fclocale`.
