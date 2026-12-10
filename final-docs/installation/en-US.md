@@ -11,7 +11,7 @@ related: [commands, config, hytale, troubleshooting]
 2. Put `FinalChat-2.0.1-Minecraft.jar` in `plugins/`. It is on the [releases page](https://github.com/EverNife/FinalChat/releases).
 3. Restart the server.
 
-It runs on Bukkit, Spigot and the servers made from them, such as Paper, with Java 8 or newer. For Hytale, see [Hytale](wiki:hytale).
+It runs on Bukkit, Spigot and the servers made from them, such as Paper, with Java 8 or newer. It runs on Minecraft 1.7.10 up to the latest version. For Hytale, see [Hytale](wiki:hytale).
 
 > [!WARNING]
 > FinalChat does not start without EverNifeCore, and EverNifeCore 2 does not work with this version. Use one that starts with 3.
