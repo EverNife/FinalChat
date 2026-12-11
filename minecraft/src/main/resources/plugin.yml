@@ -4,5 +4,6 @@ author: EverNife
 description: Channel-based chat with configurable clickable tags (Bukkit module)
 main: br.com.finalcraft.finalchat.minecraft.FinalChatBukkitPlugin
 api-version: 1.13
+tested-minecraft-versions: ["1.7.10", "1.8", "1.12.2", "1.16.5", "1.21"]
 depend: [ EverNifeCore ]
 softdepend: [ PlaceholderAPI, Factions, Essentials ]
