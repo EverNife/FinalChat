@@ -21,7 +21,7 @@ dependencies {
     compileOnly 'br.com.finalcraft:evernifecore-common:3.0.1'
 
     // Hytale Server API (from maven.hytale.com), pinned to the release EverNifeCore compiles against.
-    compileOnly 'com.hypixel.hytale:Server:0.7.6'
+    compileOnly 'com.hypixel.hytale:Server:0.8.1'
 }
 
 shadowJar {
