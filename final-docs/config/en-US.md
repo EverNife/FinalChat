@@ -4,6 +4,7 @@ nav: Channels and tags
 summary: Create channels, and choose the colour, the prefix, the hover text and the click of every line.
 keywords: [config.yml, ChannelFormats, TagFormats, TellTag, Settings, channel, staff channel, local chat, distance, prefix, format, hover, click, placeholder, placeholderCondition, mention]
 related: [commands, troubleshooting]
+icon: gear
 ---
 The file is `plugins/FinalChat/config.yml`. After you change it, run `/chat reload`{copy}.
 
@@ -61,6 +62,7 @@ TagFormats:
 | `run-command` | A command that the player runs with a click |
 | `suggest-command` | A text that a click puts in the chat box |
 
+### The ready tags
 The ready tags are `ch-global`, `ch-local`, `nickname`, `global-premes` and `local-premes`. A click on `[G]` or `[L]` chooses that channel. A click on a name runs `/info <name>`: if your server has no `/info`, change the `run-command` of `nickname`, or make it `''`.
 
 ## Show a tag only to some

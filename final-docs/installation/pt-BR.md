@@ -4,6 +4,7 @@ nav: Instalação
 summary: Coloque dois jars no servidor e reinicie. Vindo da 1.0.2, traga também o seu config.yml.
 keywords: [instalar, baixar, requisitos, evernifecore, placeholderapi, evernifefancychat, atualizar, 1.0.2, dependência, jar]
 related: [commands, config, hytale, troubleshooting]
+icon: download
 ---
 ## Instalar
 
@@ -47,6 +48,7 @@ Os seus canais, tags e o formato da mensagem privada são lidos como eram. Depoi
 - As mensagens vêm no idioma do EverNifeCore, inglês se você não mudou. Para português, rode `/eclocale set FinalChat PT_BR`{copy}.
 - Quando tudo funcionar, você pode apagar `plugins/EverNifeFancyChat/`. O FinalChat não lê essa pasta.
 
+### As permissões
 As permissões começam com `finalchat.`:
 
 | 1.0.2 | 2.0.1 |

@@ -4,6 +4,7 @@ nav: Commands and permissions
 summary: Every command, its permission and an example to copy.
 keywords: [command list, permission, finalchat.command, /g, /l, /ch, /ftell, /tell, /msg, /reply, /r, /chat ignore, /chat spy, /muteall, mute, colour codes]
 related: [config, installation]
+icon: terminal
 ---
 The commands of a channel, `/ftell`, `/reply`, `/channellock`, `/chat ignore` and `/chat spy` are for players only.
 

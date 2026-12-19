@@ -4,6 +4,7 @@ nav: Installation
 summary: Put two jars on the server and restart. Coming from 1.0.2, also bring your config.yml.
 keywords: [install, download, requirements, evernifecore, placeholderapi, evernifefancychat, update, 1.0.2, dependency, jar]
 related: [commands, config, hytale, troubleshooting]
+icon: download
 ---
 ## Install
 
@@ -47,6 +48,7 @@ Your channels, tags and private message format are read as they were. Then read 
 - The messages come in the language of EverNifeCore, English if you did not change it. For Portuguese, run `/eclocale set FinalChat PT_BR`{copy}.
 - When everything works, you can delete `plugins/EverNifeFancyChat/`. FinalChat does not read it.
 
+### The permissions
 The permissions start with `finalchat.`:
 
 | 1.0.2 | 2.0.1 |

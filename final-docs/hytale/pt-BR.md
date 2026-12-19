@@ -4,6 +4,7 @@ nav: Hytale
 summary: No Hytale, o FinalChat cuida das mensagens privadas e dos comandos dos canais, e deixa o chat normal como está.
 keywords: [hytale, mods, instalar no hytale, FinalChat-Hytale, mensagem privada, comando de canal, diferença]
 related: [installation, commands, config]
+icon: cube
 ---
 ## Instalar no Hytale
 

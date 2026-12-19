@@ -4,6 +4,7 @@ nav: Início
 summary: Canais de chat para o servidor inteiro ou por distância, com tags que você monta, mensagem privada e lista de ignorados.
 keywords: [finalchat, fancychat, evernifefancychat, chat, canais, começar, o que faz]
 related: [installation, commands, config]
+icon: home
 ---
 ## Comece aqui
 

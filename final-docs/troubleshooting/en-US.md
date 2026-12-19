@@ -4,6 +4,7 @@ nav: Troubleshooting
 summary: Find what you see happening, and how to fix it.
 keywords: [error, not working, chat does not work, FancyTag, globalChannelName, channel not found, muted, ignore, essentials, config.yml.bak, faq]
 related: [installation, commands, config]
+icon: help
 ---
 ## FinalChat does not start
 

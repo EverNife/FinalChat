@@ -4,6 +4,7 @@ nav: Home
 summary: Chat channels for the whole server or by distance, with tags you build, private messages and ignore lists.
 keywords: [finalchat, fancychat, evernifefancychat, chat, channels, start, what it does]
 related: [installation, commands, config]
+icon: home
 ---
 ## Start here
 

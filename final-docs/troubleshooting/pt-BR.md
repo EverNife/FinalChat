@@ -4,6 +4,7 @@ nav: Solução de problemas
 summary: Ache o que está acontecendo, e como resolver.
 keywords: [erro, não funciona, chat não funciona, FancyTag, globalChannelName, canal não encontrado, mutado, ignorar, essentials, config.yml.bak, perguntas]
 related: [installation, commands, config]
+icon: help
 ---
 ## O FinalChat não inicia
 
