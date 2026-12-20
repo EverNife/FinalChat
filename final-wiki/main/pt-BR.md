@@ -23,4 +23,4 @@ O `/chat spy` mostra as mensagens privadas e o chat local dos outros. O `/muteal
 
 O FinalChat precisa do EverNifeCore 3. Veja a [Instalação](wiki:installation), e o [Hytale](wiki:hytale) para o que funciona lá.
 
-Todos os comandos, permissões e configurações estão na [documentação](wiki:home).
+Todos os comandos, permissões e configurações estão na [wiki](wiki:home).

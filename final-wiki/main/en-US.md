@@ -23,4 +23,4 @@ The line is built from tags: the channel, the prefix, the name, the message. Eac
 
 FinalChat needs EverNifeCore 3. See [Installation](wiki:installation), and [Hytale](wiki:hytale) for what works there.
 
-Every command, permission and setting is in the [documentation](wiki:home).
+Every command, permission and setting is in the [wiki](wiki:home).
